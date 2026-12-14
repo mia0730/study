@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 10: Metals: redox, steel &amp; corrosion · CHEM-1000 Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+#nl-mark{transition:transform .5s ease}
+#lift{transition:transform .9s ease}
+.pt rect{cursor:pointer}
+
+#bulbglow{transition:opacity .4s}
+#needle{transition:transform .6s;transform-origin:320px 62px}
+
+.zone{transition:opacity .4s;opacity:0}
+.zone.on{opacity:1}
+#magnet,#magRock{transition:transform 1s ease}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tile{min-width:64px;padding:10px 12px;border-radius:12px;text-align:center;font-weight:800;font-size:20px;color:#fff}
+.tile small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.tile.fe{background:#6f7b85}.tile.o{background:#d64545}
+.barrow{display:grid;grid-template-columns:5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0}
+.barrow .b{height:22px;border-radius:6px;background:var(--steel2)}
+.barrow.hi .b{background:var(--red)}
+
+.hl{transition:opacity .4s}
+#flakes g{transition:transform 1.2s ease-in,opacity 1.2s}
+.eqtile{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:4px}
+.eqtile button{font-size:22px;min-width:90px;justify-content:center}
+.eqtile .n{min-height:1.5em;font-weight:800;font-size:18px}
+
+.cfg svg{width:100%;height:auto;display:block}
+#healFilm,#ordRust,#ordSpots{transition:opacity .8s}
+.clion{transition:transform 1s ease-in}
+.rung{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:10px;padding:6px 10px;border-radius:8px;font-size:17px}
+.rung b{font-family:Archivo,sans-serif}
+.rung .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--ox),var(--steel2))}
+.rung.nm{color:var(--mute);font-style:italic}
+.rung.pick{outline:3px solid var(--ink)}
+.rung.loser{background:var(--oxs)}.rung.winner{background:var(--reds)}
+.bend{transition:transform .6s;transform-box:fill-box;transform-origin:center}
+
+.vaultbox{display:none}
+</style>
+</head>
+<body data-lesson="10">
+<header class="top"><div class="wrap"><a class="home" href="index.html">⚗ <span>CHEM-1000 Final</span></a><div class="progress" aria-hidden="true"><i></i></div><span class="progress-label"></span></div></header>
+<section class="lhero"><div class="wrap">
+<div class="num">Topic 10 · Part C · Building materials</div>
+<h1>Metals: redox, steel &amp; corrosion</h1>
+<p>Steel is the most important metal in construction, and nearly everything about it is redox. Making steel means pulling oxygen off iron (reduction), rust is iron losing electrons to oxygen (oxidation), and protection is about controlling where the electrons go. Orange = oxidation, teal = reduction, all the way through.</p>
+<ul class="goals"><li>OIL RIG &amp; agents</li><li>Oxidation numbers</li><li>Batteries: anode &amp; cathode</li><li>Iron ore → steel</li><li>Corrosion</li><li>Stainless, sacrificial anodes, coatings</li></ul>
+</div></section>
+<main class="steps wrap">
+
+<section class="step">
+ <h2>One gives, one takes</h2>
+ <p>Here's a zinc atom (Zn) next to a copper ion (Cu²⁺). Zinc is happy to give 2 electrons away, and Cu²⁺ is happy to take them. Press the button.</p>
+ <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="A zinc atom passes two electrons to a copper ion.">
+  <circle cx="150" cy="160" r="70" fill="#8a949c"/>
+  <circle cx="490" cy="160" r="70" fill="#3d8fd1"/>
+  <text id="znl" x="150" y="172" text-anchor="middle" fill="#fff" font-size="34" font-weight="800">Zn</text>
+  <text id="cul" x="490" y="172" text-anchor="middle" fill="#fff" font-size="34" font-weight="800">Cu²⁺</text>
+  <g id="e1" class="mv"><circle cx="210" cy="110" r="15" fill="var(--e)"/><text x="210" y="117" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">−</text></g>
+  <g id="e2" class="mv"><circle cx="215" cy="205" r="15" fill="var(--e)"/><text x="215" y="212" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">−</text></g>
+  <text id="znr" x="150" y="270" text-anchor="middle" class="t">has 2 electrons to give</text>
+  <text id="cur" x="490" y="270" text-anchor="middle" class="t">wants 2 electrons</text>
+  <path d="M250 60 Q320 20 390 60" fill="none" stroke="var(--steel2)" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="320" y="32" text-anchor="middle" class="tm">electrons travel →</text>
+ </svg></div>
+ <div class="row"><button type="button" class="primary" id="pass">Pass the electrons →</button><button type="button" id="passReset">Reset</button></div>
+ <p class="eq" id="passEq" aria-live="polite">Zn + Cu²⁺ → ?</p>
+ <div class="callout">This is called a <b>redox</b> reaction: <b>red</b>uction + <b>ox</b>idation. Both halves <b>always happen together</b>, because electrons can't just disappear. If one thing loses them, something else must gain them.</div>
+</section>
+<section class="step">
+ <h2>The memory trick: OIL RIG</h2>
+ <div class="pic"><svg viewBox="0 0 640 260" role="img" aria-label="An oil rig with the words Oxidation Is Loss, Reduction Is Gain.">
+  <path d="M90 230 L130 60 L170 230 M105 170 H155 M115 120 H145 M130 60 V40" stroke="var(--ink)" stroke-width="6" fill="none"/>
+  <rect x="60" y="228" width="140" height="14" fill="var(--ink)"/>
+  <path d="M130 40 q-30 -30 -50 0 M130 40 q30 -30 50 0" stroke="var(--e)" stroke-width="5" fill="none"/>
+  <text x="240" y="110" class="tb" style="font-size:54px;fill:var(--ox)">OIL</text>
+  <text x="350" y="110" class="t" style="font-size:24px">Oxidation Is Loss</text>
+  <text x="240" y="200" class="tb" style="font-size:54px;fill:var(--red)">RIG</text>
+  <text x="350" y="200" class="t" style="font-size:24px">Reduction Is Gain</text>
+  <text x="350" y="135" class="tm">(of electrons)</text><text x="350" y="225" class="tm">(of electrons)</text>
+ </svg></div>
+ <p>Tap each card to flip it. The second pair is another trick from the slides, if you like a lion better than an oil rig 🦁</p>
+ <div class="grid">
+  <button type="button" class="flip"><span class="front ox">OIL</span><span class="hint">tap to flip</span><span class="back"><b>O</b>xidation <b>I</b>s <b>L</b>oss of electrons</span></button>
+  <button type="button" class="flip"><span class="front re">RIG</span><span class="hint">tap to flip</span><span class="back"><b>R</b>eduction <b>I</b>s <b>G</b>ain of electrons</span></button>
+  <button type="button" class="flip"><span class="front ox">LEO</span><span class="hint">tap to flip</span><span class="back"><b>L</b>ose <b>E</b>lectrons = <b>O</b>xidation</span></button>
+  <button type="button" class="flip"><span class="front re">GER</span><span class="hint">tap to flip</span><span class="back"><b>G</b>ain <b>E</b>lectrons = <b>R</b>eduction</span></button>
+ </div>
+ <div class="callout o">Watch out: "reduction" sounds like losing something, but it means <b>gaining electrons</b>. The name makes sense because gaining negative electrons <b>reduces</b> (lowers) the charge.</div>
+</section>
+<section class="step">
+ <h2>Game: oxidation or reduction?</h2>
+ <p>For each one, ask yourself: are electrons being <b>lost</b> or <b>gained</b>? Electrons (e⁻) written on the <b>right</b> side of the arrow were <b>lost</b>. Electrons written on the <b>left</b> side were <b>gained</b>.</p>
+ <div class="sort">
+  <div class="item" data-k="o" data-why="Electrons on the right: iron lost 3. Oxidation."><span class="q">Fe → Fe³⁺ + 3e⁻</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="r" data-why="Electrons on the left: copper gained 2. Reduction."><span class="q">Cu²⁺ + 2e⁻ → Cu</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="o" data-why="Losing an electron is oxidation."><span class="q">Sodium loses an electron</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="r" data-why="Gaining electrons is reduction (sulfur goes to −2)."><span class="q">S + 2e⁻ → S²⁻</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="o" data-why="Electrons on the right: zinc lost 2."><span class="q">Zn → Zn²⁺ + 2e⁻</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="r" data-why="Oxygen takes electrons from the metal, so oxygen is reduced."><span class="q">Oxygen gains electrons from rusting iron</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="o" data-why="V²⁺ lost one more electron to become V³⁺."><span class="q">V²⁺ → V³⁺ + e⁻</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+  <div class="item" data-k="o" data-why="Its charge went up (0 → +2), which means it lost electrons."><span class="q">Charge goes from 0 to +2</span><button type="button" class="ox" data-pick="o">Oxidation</button><button type="button" class="re" data-pick="r">Reduction</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Agents: the giver and the taker</h2>
+ <p>This is the part that trips everyone up. Each side of a redox reaction gets a "job title" based on what it does <b>to the other side</b>:</p>
+ <div class="pic"><svg viewBox="0 0 640 250" role="img" aria-label="The reducing agent gives electrons and is oxidized. The oxidizing agent takes electrons and is reduced.">
+  <rect x="20" y="20" width="270" height="210" rx="16" fill="var(--oxs)"/>
+  <rect x="350" y="20" width="270" height="210" rx="16" fill="var(--reds)"/>
+  <text x="155" y="60" text-anchor="middle" class="to" style="font-size:24px">THE GIVER 🎁</text>
+  <text x="155" y="100" text-anchor="middle" class="t">gives electrons away</text>
+  <text x="155" y="135" text-anchor="middle" class="t">→ it gets OXIDIZED</text>
+  <text x="155" y="185" text-anchor="middle" class="tb" style="font-size:24px">= REDUCING agent</text>
+  <text x="155" y="212" text-anchor="middle" class="tm">(it reduces the other one)</text>
+  <text x="485" y="60" text-anchor="middle" class="tr" style="font-size:24px">THE TAKER 🫴</text>
+  <text x="485" y="100" text-anchor="middle" class="t">takes electrons</text>
+  <text x="485" y="135" text-anchor="middle" class="t">→ it gets REDUCED</text>
+  <text x="485" y="185" text-anchor="middle" class="tb" style="font-size:24px">= OXIDIZING agent</text>
+  <text x="485" y="212" text-anchor="middle" class="tm">(it oxidizes the other one)</text>
+  <path d="M295 125 H345" stroke="var(--e)" stroke-width="5"/><path d="M335 115 l12 10 -12 10z" fill="var(--e)"/>
+  <text x="320" y="108" text-anchor="middle" class="te">e⁻</text>
+ </svg></div>
+ <p>Think of a gift: the <b>giver</b> makes the <i>other person</i> richer. The reducing agent gives electrons and "reduces" the other one, so <b>the reducing agent itself is oxidized</b>.</p>
+ <p>Tap to check each one for <b>Zn + Cu²⁺ → Zn²⁺ + Cu</b>:</p>
+ <div class="grid">
+  <button type="button" class="flip"><span class="front">Zn is…</span><span class="hint">tap to flip</span><span class="back"><span class="ox">oxidized</span> (it lost 2e⁻), so it's the <b>reducing agent</b></span></button>
+  <button type="button" class="flip"><span class="front">Cu²⁺ is…</span><span class="hint">tap to flip</span><span class="back"><span class="re">reduced</span> (it gained 2e⁻), so it's the <b>oxidizing agent</b></span></button>
+ </div>
+ <div class="check" data-a="2" data-hint="Methane is the one that got oxidized. What do we call the giver?" data-why="Methane is oxidized, so it is the reducing agent (the giver). O₂ is the oxidizing agent.">
+  <p>In CH₄ + 2O₂ → CO₂ + 2H₂O, methane (CH₄) is the…</p>
+  <div class="opts"><button>oxidizing agent</button><button>product</button><button>reducing agent</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Redox is everywhere: the 5 types from your slides</h2>
+ <p>Tap each one.</p>
+ <div class="tabs">
+  <div class="tablist"><button type="button" data-tab="c">🔥 Combustion</button><button type="button" data-tab="r">🫁 Respiration</button><button type="button" data-tab="u">⛓ Rusting</button><button type="button" data-tab="b">🧴 Bleaching</button><button type="button" data-tab="t">🔋 Batteries</button></div>
+  <div data-panel="c"><div class="pic"><svg viewBox="0 0 640 180" role="img" aria-label="Fuel and oxygen make water and carbon dioxide."><circle cx="80" cy="90" r="50" fill="#9c4dcc"/><text x="80" y="100" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">CₓHᵧ</text><text x="160" y="100" class="tb">+</text><circle cx="240" cy="90" r="50" fill="#e8742a"/><text x="240" y="100" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">O₂</text><text x="315" y="100" class="tb">→</text><circle cx="400" cy="90" r="50" fill="#e0457b"/><text x="400" y="100" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">H₂O</text><text x="475" y="100" class="tb">+</text><circle cx="560" cy="90" r="50" fill="#7cb35c"/><text x="560" y="100" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">CO₂</text><text x="80" y="168" text-anchor="middle" class="tm">fuel</text><text x="240" y="168" text-anchor="middle" class="tm">oxygen</text></svg></div><p><b>Burning in the presence of oxygen.</b> The fuel (a hydrocarbon) is <span class="ox">oxidized</span> and oxygen is <span class="re">reduced</span>.</p></div>
+  <div data-panel="r"><p class="eq">C₆H₁₂O₆ + 6O₂ → 6H₂O + 6CO₂</p><p><b>How your cells make energy.</b> Glucose is <span class="ox">oxidized</span> (electrons are pulled off it step by step) and oxygen is <span class="re">reduced</span> to water. The energy released in those small steps is stored as ATP.</p></div>
+  <div data-panel="u"><p class="eq">4Fe + 3O₂ → 2Fe₂O₃</p><p><b>Oxidation of iron.</b> Iron is <span class="ox">oxidized</span> and oxygen is <span class="re">reduced</span>. This comes up again later in this topic.</p></div>
+  <div data-panel="b"><p class="eq">2H₂O₂ → 2H₂O + O₂</p><p><b>Bleach is an oxidizing agent:</b> it steals electrons from colored stains, which breaks them down so they lose their color. In hydrogen peroxide, oxygen starts at <b>−1</b>. Some of it goes to <b>−2</b> in water (<span class="re">reduced</span>) and some goes to <b>0</b> in O₂ (<span class="ox">oxidized</span>). The same substance does both!</p></div>
+  <div data-panel="t"><p class="eq">Zn → Zn²⁺ + 2e⁻ &nbsp;&nbsp; Cu²⁺ + 2e⁻ → Cu</p><p><b>Batteries generate electricity.</b> The electrons are forced to travel through a wire on their way from zinc to copper, and that flow powers things. You'll see this later in this topic.</p></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Rule f: everything adds up to the total charge</h2>
+ <p>This is the rule you'll use to solve for the <b>one atom you don't know</b>. In a neutral compound, all the oxidation numbers add up to <b>0</b>. In an ion, they add up to the ion's charge. Pick a compound and press "Next line."</p>
+ <div class="row"><label for="solveSel"><b>Compound:</b></label>
+  <select id="solveSel"></select>
+  <button type="button" class="primary" id="solveNext">Next line →</button><button type="button" id="solveReset">Start over</button></div>
+ <div class="pic" style="font-size:20px;line-height:1.7;min-height:220px;padding:16px 20px" id="solveOut" aria-live="polite"></div>
+</section>
+<section class="step">
+ <h2>Make it a battery</h2>
+ <p>Put the two halves in <b>separate beakers</b> and connect them with a wire. Now the electrons have to travel <b>through the wire</b> to get from zinc to copper, and moving electrons are electricity. Connect it, then drag the time slider.</p>
+ <div class="pic"><svg viewBox="0 0 640 430" role="img" aria-label="Galvanic cell. Zinc anode in the left beaker, copper cathode in the right beaker, a wire with a bulb and meter on top, and a salt bridge between the beakers.">
+  <path d="M120 130 V62 H292 M348 62 H520 V130" fill="none" stroke="var(--ink)" stroke-width="5"/>
+  <circle cx="320" cy="62" r="28" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>
+  <line id="needle" x1="320" y1="62" x2="320" y2="40" stroke="var(--ox)" stroke-width="4" style="transform:rotate(-50deg)"/>
+  <text x="320" y="20" text-anchor="middle" class="tm">meter</text>
+  <g id="wireE" opacity="0">
+   <circle r="9" fill="var(--e)"><animateMotion dur="2s" repeatCount="indefinite" path="M120 130 V62 H520 V130"/></circle>
+   <circle r="9" fill="var(--e)"><animateMotion dur="2s" begin="-0.7s" repeatCount="indefinite" path="M120 130 V62 H520 V130"/></circle>
+   <circle r="9" fill="var(--e)"><animateMotion dur="2s" begin="-1.4s" repeatCount="indefinite" path="M120 130 V62 H520 V130"/></circle>
+  </g>
+  <path d="M40 170 V360 Q40 380 60 380 H200 Q220 380 220 360 V170" fill="none" stroke="var(--steel)" stroke-width="3"/>
+  <rect x="42" y="220" width="176" height="158" rx="16" fill="var(--water)" opacity=".7"/>
+  <path d="M420 170 V360 Q420 380 440 380 H580 Q600 380 600 360 V170" fill="none" stroke="var(--steel)" stroke-width="3"/>
+  <rect id="cuSol" x="422" y="220" width="176" height="158" rx="16" fill="#2f7fd6" opacity=".7"/>
+  <path d="M180 260 V200 Q180 160 220 160 H420 Q460 160 460 200 V260" fill="none" stroke="var(--steel2)" stroke-width="24" stroke-linecap="round"/>
+  <text x="320" y="150" text-anchor="middle" class="tm">salt bridge</text>
+  <rect id="znBar" x="105" y="130" width="30" height="210" rx="3" fill="#9aa4ab"/>
+  <rect id="cuBar" x="505" y="130" width="30" height="210" rx="3" fill="#c46a2f"/>
+  <text x="125" y="405" text-anchor="middle" class="to">Zn ANODE</text>
+  <text x="125" y="425" text-anchor="middle" class="tm">oxidation</text>
+  <text x="520" y="405" text-anchor="middle" class="tr">Cu CATHODE</text>
+  <text x="520" y="425" text-anchor="middle" class="tm">reduction</text>
+  <text x="230" y="105" class="te" id="eLab" opacity="0">e⁻ flow →</text>
+ </svg></div>
+ <div class="row"><button type="button" class="toggle" aria-pressed="false" id="conn">🔌 Connect the wire</button></div>
+ <label for="btime"><b>Time:</b></label>
+ <input type="range" id="btime" min="0" max="100" value="0">
+ <p class="readout" id="bRead" aria-live="polite">Not connected: no electrons flow yet.</p>
+</section>
+<section class="step">
+ <h2>The vocabulary (this WILL be on the quiz)</h2>
+ <div class="grid">
+  <button type="button" class="flip"><span class="front ox">Anode</span><span class="hint">tap to flip</span><span class="back">Where <b>oxidation</b> happens. Electrons leave from here, and this metal gets eaten away (zinc in our battery).</span></button>
+  <button type="button" class="flip"><span class="front re">Cathode</span><span class="hint">tap to flip</span><span class="back">Where <b>reduction</b> happens. Electrons arrive here, and this metal is protected or gets plated (copper).</span></button>
+  <button type="button" class="flip"><span class="front el">Electron flow</span><span class="hint">tap to flip</span><span class="back">From the <b>anode → to the cathode</b>, through the wire or through the metal.</span></button>
+  <button type="button" class="flip"><span class="front">Electrolyte</span><span class="hint">tap to flip</span><span class="back">A liquid with ions in it (salt water, wet soil, the solution in the beakers). It <b>allows ions to move</b>.</span></button>
+  <button type="button" class="flip"><span class="front">Salt bridge</span><span class="hint">tap to flip</span><span class="back">Connects the two beakers so ions can move between them and keep the charges balanced.</span></button>
+  <button type="button" class="flip"><span class="front">Corrosion</span><span class="hint">tap to flip</span><span class="back">Metal deterioration (breaking down) caused by oxidation.</span></button>
+ </div>
+ <div class="callout r"><b>Memory hook:</b> "<b>An Ox</b>" and "<b>Red Cat</b>." <b>An</b>ode = <b>Ox</b>idation and <b>Red</b>uction = <b>Cat</b>hode. (Vowels go together and consonants go together.)</div>
+</section>
+<section class="step">
+ <h2>Iron ore = iron locked up with oxygen</h2>
+ <p>Iron ore is <b>iron that's already bonded to oxygen</b>. It's basically rust that's been sitting in the ground. You can't build a bridge from it, because the iron is locked inside an oxide. To get iron metal out, you have to <b>remove the oxygen</b>. Removing oxygen = <span class="re">reduction</span>.</p>
+ <div class="pic"><svg viewBox="0 0 640 290" role="img" aria-label="Iron atoms bonded to oxygen atoms. The oxygen leaves, leaving iron metal.">
+  <g id="feAtoms"></g><g id="oAtoms"></g>
+  <text id="oreLab" x="230" y="275" text-anchor="middle" class="t">iron ore: Fe is +3 (bonded to O)</text>
+  <text x="470" y="80" class="t"><tspan fill="#6f7b85" font-weight="800">●</tspan> Fe (iron)</text>
+  <text x="470" y="115" class="t"><tspan fill="#d64545" font-weight="800">●</tspan> O (oxygen)</text>
+  <text id="oreNote" x="470" y="180" class="tr" opacity="0">oxygen removed!</text>
+ </svg></div>
+ <div class="row"><button type="button" class="re" id="reduceBtn">Reduce it: pull the oxygen off</button><button type="button" id="reduceReset">Reset</button></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));text-align:center;margin-top:10px">
+  <div class="card">🪨<br><b>Iron ore</b></div><div class="card">🔥<br><b>Reduction</b><br><span class="small">blast furnace</span></div><div class="card">⬛<br><b>Iron</b></div><div class="card">🔩<br><b>Steel</b></div><div class="card">🌉<br><b>Bridge / building</b></div>
+ </div>
+ <div class="check" data-a="1" data-why="The iron is chemically combined with oxygen, so the oxygen has to be removed first (reduction).">
+  <p>Why can't we build a bridge straight from iron ore?</p>
+  <div class="opts"><button>It's too heavy</button><button>The iron is bonded to oxygen, which must be removed (reduced) first</button><button>It isn't magnetic</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>The two main iron ores</h2>
+ <p>Your slides compare two ores. Bring the magnet over to see one big difference.</p>
+ <div class="pic"><svg viewBox="0 0 640 280" role="img" aria-label="A reddish-brown hematite rock and a black magnetite rock. A magnet pulls the magnetite.">
+  <path d="M60 200 L80 120 L140 90 L210 105 L250 160 L230 215 L150 235 Z" fill="#7d3420"/>
+  <path d="M90 130 L140 110 L170 150 M120 190 L190 170 L220 200" stroke="#b14d2d" stroke-width="6" fill="none"/>
+  <path d="M150 235 L230 215 L250 160 L240 210 Z" fill="#5a2416"/>
+  <g id="magRock"><path d="M330 205 L350 125 L410 100 L470 120 L490 175 L455 225 L370 232 Z" fill="#2a2e33"/>
+   <path d="M350 125 L410 100 L420 150 Z" fill="#4c535b"/><path d="M420 150 L470 120 L490 175 Z" fill="#3a4047"/></g>
+  <g id="magnet" style="transform:translateX(120px)"><path d="M560 110 h50 v30 h-30 v40 h30 v30 h-50 z" fill="#d64545"/><rect x="580" y="110" width="30" height="30" fill="#c8ced3"/><rect x="580" y="180" width="30" height="30" fill="#c8ced3"/></g>
+  <text x="155" y="270" text-anchor="middle" class="t">Hematite, Fe₂O₃</text>
+  <text x="410" y="270" text-anchor="middle" class="t">Magnetite, Fe₃O₄</text>
+  <text id="clink" x="520" y="80" text-anchor="middle" class="te" opacity="0">clink! 🧲</text>
+ </svg></div>
+ <div class="row"><button type="button" class="primary" id="magBtn">🧲 Bring the magnet</button></div>
+ <table class="stack">
+  <thead><tr><th></th><th>Hematite (Fe₂O₃)</th><th>Magnetite (Fe₃O₄)</th></tr></thead>
+  <tbody>
+   <tr><td><b>Looks like</b></td><td>reddish-brown, "rusty" rock</td><td>black, shiny, magnetic (that's where the name comes from)</td></tr>
+   <tr><td><b>Iron content</b></td><td>high, about <b>70%</b>. Also called "<b>direct-shipping ore</b>"</td><td><b>higher</b> than hematite, but the <i>ore deposits</i> have low concentrations</td></tr>
+   <tr><td><b>Processing</b></td><td>simple: just <b>crush, screen, blend</b> and ship</td><td>must be <b>concentrated</b> first (more treatment)</td></tr>
+   <tr><td><b>Quality</b></td><td>good, and very abundant, so it's the most important ore</td><td><b>higher-quality</b> end products, because it has <b>fewer impurities</b></td></tr>
+  </tbody>
+ </table>
+ <div class="check" data-a="0" data-why="Magnetite has fewer impurities, so the end product is higher quality, even though it needs more processing.">
+  <p>Which ore gives higher-quality steel, and why?</p>
+  <div class="opts"><button>Magnetite, because it has fewer impurities</button><button>Hematite, because it's red</button><button>Hematite, because it needs no processing</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>The professor's question: iron's oxidation number in each ore</h2>
+ <p>The slide asks: <i>"If oxygen has a −2 oxidation # in both cases, what are the oxidation #s of iron in hematite and magnetite?"</i> Tap each ore to see the tiles balance.</p>
+ <div class="row"><button type="button" id="showHem">Hematite Fe₂O₃</button><button type="button" id="showMag">Magnetite Fe₃O₄</button></div>
+ <div id="tileOut" class="pic" style="padding:16px" aria-live="polite"><p class="small" style="margin:0">Pick an ore.</p></div>
+</section>
+<section class="step">
+ <h2>Inside the blast furnace</h2>
+ <p>Use the buttons to go through the furnace one part at a time. The glowing area shows where each step happens.</p>
+ <div class="walk" id="furnaceWalk">
+  <div class="pic"><svg viewBox="0 0 640 560" role="img" aria-label="Blast furnace cross-section with zones that light up for each step.">
+   <defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6670"/><stop offset=".5" stop-color="#d9772f"/><stop offset="1" stop-color="#f5b13d"/></linearGradient></defs>
+   <path d="M240 90 H380 L440 300 L410 470 H210 L180 300 Z" fill="url(#heat)" stroke="var(--ink)" stroke-width="5"/>
+   <rect x="212" y="425" width="196" height="22" fill="#8c7a57"/>
+   <rect x="212" y="447" width="196" height="21" fill="#ffd36a"/>
+   <g fill="#3b444b"><circle cx="270" cy="150" r="8"/><circle cx="340" cy="200" r="8"/><circle cx="300" cy="260" r="7"/></g>
+   <g fill="#7a3a1a"><circle cx="320" cy="140" r="9"/><circle cx="260" cy="220" r="9"/><circle cx="360" cy="280" r="8"/></g>
+   <g fill="#e9e6df"><circle cx="300" cy="180" r="7"/><circle cx="350" cy="240" r="7"/></g>
+   <!-- zones -->
+   <g class="zone" id="z0"><path d="M255 20 V82 M310 20 V82 M365 20 V82" stroke="var(--e)" stroke-width="5"/><path d="M247 78 l8 14 8 -14z M302 78 l8 14 8 -14z M357 78 l8 14 8 -14z" fill="var(--e)"/><path d="M80 400 H180" stroke="var(--e)" stroke-width="8"/><path d="M175 388 l16 12 -16 12z" fill="var(--e)"/><text x="40" y="385" class="te">hot air</text><text x="310" y="14" text-anchor="middle" class="te" style="font-size:17px">ore + coke + limestone</text></g>
+   <g class="zone" id="z1"><path d="M190 330 H430 L410 420 H212 Z" fill="#fff" opacity=".35"/><text x="460" y="380" class="t">C + O₂ → CO</text><text x="460" y="402" class="tm">(coke burns)</text></g>
+   <g class="zone" id="z2"><path d="M200 230 H420 L436 300 L430 330 H190 L184 300 Z" fill="#fff" opacity=".35"/><text x="455" y="270" class="tr">Fe₂O₃ + 3CO →</text><text x="455" y="294" class="tr">2Fe + 3CO₂</text></g>
+   <g class="zone" id="z3"><path d="M240 90 H380 L420 230 H200 Z" fill="#fff" opacity=".35"/><text x="440" y="150" class="to">CaCO₃ →</text><text x="440" y="174" class="to">CaO + CO₂</text></g>
+   <g class="zone" id="z4"><path d="M190 330 H430 L410 425 H212 Z" fill="#fff" opacity=".35"/><text x="455" y="370" class="t">CaO + SiO₂ →</text><text x="455" y="394" class="t">CaSiO₃ (slag)</text></g>
+   <g class="zone" id="z5"><rect x="205" y="420" width="210" height="32" fill="none" stroke="var(--ink)" stroke-width="4" rx="4"/><path d="M410 436 H500" stroke="#8c7a57" stroke-width="10"/><text x="508" y="443" class="t">slag out</text></g>
+   <g class="zone" id="z6"><rect x="205" y="444" width="210" height="28" fill="none" stroke="var(--ink)" stroke-width="4" rx="4"/><path d="M410 460 H500" stroke="#ffd36a" stroke-width="10"/><text x="508" y="467" class="t">iron out</text><text x="310" y="520" text-anchor="middle" class="t">→ refined into steel</text></g>
+   <text x="310" y="550" text-anchor="middle" class="tm">blast furnace (cut open)</text>
+  </svg></div>
+  <div class="wtext" aria-live="polite"></div>
+  <div class="wctl"><button type="button" class="wprev">← Back</button><button type="button" class="primary wnext">Next →</button><span class="wcount"></span></div>
+  <div class="walk-step"><b>Load it up.</b> Three things go in the <b>top</b>: <b>iron ore</b> (Fe₂O₃), <b>coke</b> (nearly pure carbon, made from coal), and <b>limestone</b> (CaCO₃). <b>Hot air</b> is blasted in near the bottom.</div>
+  <div class="walk-step"><b>The carbon gets ready.</b> Coke burns in the hot air and forms <b>carbon monoxide (CO)</b>. CO is the gas that will steal oxygen from the iron.</div>
+  <div class="walk-step"><b>Reduction of iron</b> (slide step 1):<br><span class="eq">Fe₂O₃ + 3CO → 2Fe + 3CO₂</span><br>Fe goes +3 → 0, so it's <span class="re">reduced</span> (its oxygen is removed, which is slide step 4). C goes +2 → +4, so it's <span class="ox">oxidized</span>. That makes CO the <b>reducing agent</b>.</div>
+  <div class="walk-step"><b>Limestone breaks apart</b> in the heat (slide steps 2 and 5):<br><span class="eq">CaCO₃ → CaO + CO₂</span><br>CaO is called lime (calcium oxide).</div>
+  <div class="walk-step"><b>Lime cleans up the sand</b> (slide step 6). Ore comes with unwanted sand, which is silicon dioxide (SiO₂). The CaO grabs it:<br><span class="eq">CaO + SiO₂ → CaSiO₃</span><br>CaSiO₃ is called <b>slag</b>.</div>
+  <div class="walk-step"><b>Slag floats</b> (slide step 7). Slag is lighter than molten iron, so it <b>floats on top of the liquid iron and can be removed</b>. Slag is a mixture of silicates and oxides, and it's a <b>byproduct</b> of steelmaking.</div>
+  <div class="walk-step"><b>Iron out, then steel.</b> Molten iron is drained from the bottom. Then it's refined into <b>steel</b> (for example in a basic oxygen furnace or an electric arc furnace) and made into beams, rebar, bridges, and pipelines.</div>
+ </div>
+ <div class="callout">The slides number these as <b>7 main steps</b>: 1) Fe₂O₃ + 3CO → 2Fe + 3CO₂ · 2) limestone decomposes · 3) the blast furnace uses limestone and coal to produce steel from iron oxide · 4) the ore is reduced (oxygen removed) · 5) limestone decomposes · 6) CaO + SiO₂ → CaSiO₃ (slag) · 7) slag floats and is removed. <br><span class="small">Small note: strictly, the blast furnace makes iron ("pig iron") that later becomes steel. If a quiz question uses the slide's wording, go with the slide.</span></div>
+ <div class="check" data-a="2" data-why="CaCO₃ → CaO, and CaO + SiO₂ → CaSiO₃ (slag), which floats off. Limestone is the clean-up crew.">
+  <p>What is limestone's job in the blast furnace?</p>
+  <div class="opts"><button>It reduces the iron</button><button>It cools the furnace</button><button>It turns into CaO, which removes sand (SiO₂) as slag</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Why does carbon work? (the activity series)</h2>
+ <p><b>Carbon is easier to oxidize than iron.</b> In other words, carbon "wants" oxygen more than iron does, so it can steal oxygen right off the iron. Watch:</p>
+ <div class="pic"><svg viewBox="0 0 640 230" role="img" aria-label="An oxygen atom moves from an iron atom to a carbon atom.">
+  <circle cx="150" cy="110" r="44" fill="#6f7b85"/><text x="150" y="120" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">Fe</text>
+  <g id="stealO" class="mv"><circle cx="215" cy="110" r="30" fill="#d64545"/><text x="215" y="119" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">O</text></g>
+  <circle cx="470" cy="110" r="40" fill="#333"/><text x="470" y="120" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">C</text>
+  <text id="stealT" x="320" y="210" text-anchor="middle" class="t">iron is holding the oxygen…</text>
+ </svg></div>
+ <div class="row"><button type="button" class="ox" id="stealBtn">Let carbon steal the oxygen</button><button type="button" id="stealReset">Reset</button></div>
+ <div class="callout o"><b>Aluminum is different.</b> Aluminum is even <b>easier to oxidize than carbon</b>, so carbon can't steal oxygen from aluminum ore: <b>2Al₂O₃ + 4C → 4Al + 2CO₂ does not happen without added electricity.</b> That's why making aluminum takes so much electrical energy.</div>
+ <div class="check" data-a="1" data-why="Carbon is easier to oxidize than iron, so it takes the oxygen and the iron is reduced.">
+  <p>Why can carbon (coke) pull oxygen off iron ore?</p>
+  <div class="opts"><button>Carbon is heavier</button><button>Carbon is easier to oxidize than iron</button><button>Iron is easier to oxidize than carbon</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Waste into concrete: slag</h2>
+ <p>Slag (CaSiO₃) is made of <b>CaO and SiO₂</b>, and those are the two biggest ingredients in cement! The slide's table shows cement's makeup by weight:</p>
+ <div id="cementBars"></div>
+ <p class="small">Middle of each range shown. Teal = the two that slag provides.</p>
+ <p>So <b>blast furnace slag can be used to produce concrete</b>. The waste from making steel gets used again instead of thrown away.</p>
+ <div class="check" data-a="0" data-why="CaO and SiO₂ are the top two oxides in cement, which is exactly what slag is made of.">
+  <p>Why can slag be used to make concrete?</p>
+  <div class="opts"><button>It contains CaO and SiO₂, the main ingredients of cement</button><button>It's magnetic</button><button>It's pure iron</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Green construction: steel can be recycled again and again</h2>
+ <p>Tap each stop in the loop.</p>
+ <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Recycling loop: recover, remanufacture, reuse.">
+  <path d="M320 50 A120 120 0 0 1 424 210" fill="none" stroke="var(--red)" stroke-width="8"/>
+  <path d="M424 210 A120 120 0 0 1 216 210" fill="none" stroke="var(--red)" stroke-width="8"/>
+  <path d="M216 210 A120 120 0 0 1 320 50" fill="none" stroke="var(--red)" stroke-width="8"/>
+  <path d="M414 222 l20 -4 -6 -20z M206 200 l-2 20 18 -10z M330 40 l-14 10 18 8z" fill="var(--red)"/>
+  <g class="loopn" data-n="0" tabindex="0" role="button"><circle cx="320" cy="50" r="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><text x="320" y="60" text-anchor="middle" font-size="30">🏗</text><text x="380" y="40" class="t">1. Recover</text></g>
+  <g class="loopn" data-n="1" tabindex="0" role="button"><circle cx="424" cy="210" r="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><text x="424" y="220" text-anchor="middle" font-size="30">🔥</text><text x="472" y="250" class="t">2. Remanufacture</text></g>
+  <g class="loopn" data-n="2" tabindex="0" role="button"><circle cx="216" cy="210" r="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><text x="216" y="220" text-anchor="middle" font-size="30">🔩</text><text x="40" y="270" class="t">3. Reuse</text></g>
+ </svg></div>
+ <p class="readout" id="loopRead" aria-live="polite">Tap a stop.</p>
+ <div class="grid">
+  <div class="card">⚡ <b>Recycled steel</b> takes <b>less energy</b> than making steel from iron ore, and it reduces mining.</div>
+  <div class="card">♻️ Steel can be recycled <b>over and over</b> without losing its useful properties.</div>
+  <div class="card">🏭 <b>Electric arc furnaces</b> melt scrap steel, which <b>cuts emissions</b>.</div>
+  <div class="card">💧 <b>Green steel</b> is an emerging technology that uses <b>hydrogen instead of coke</b>.</div>
+  <div class="card">👣 <b>Embodied carbon</b> is the carbon footprint of producing, transporting, and using a construction material.</div>
+ </div>
+ <div class="check" data-a="2" data-why="Recycled steel uses existing steel, so there's less mining, less energy, less waste, and lower embodied carbon.">
+  <p>Why is recycled steel more sustainable?</p>
+  <div class="opts"><button>It's lighter</button><button>It never rusts</button><button>It reuses existing steel: less mining, less energy, lower embodied carbon</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Nature reverses our work</h2>
+ <p>Your slides put it perfectly: <b>"Iron corrosion (oxidation): nature reverses our purification of iron ore."</b></p>
+ <div class="pic"><svg viewBox="0 0 640 260" role="img" aria-label="Cycle: iron ore is reduced to iron in the blast furnace, then iron is oxidized back to rust by corrosion.">
+  <rect x="20" y="90" width="150" height="80" rx="14" fill="#7d3420"/><text x="95" y="128" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">Iron ore</text><text x="95" y="155" text-anchor="middle" fill="#fff" font-size="18">Fe = +3</text>
+  <rect x="245" y="90" width="150" height="80" rx="14" fill="#8f9aa3"/><text x="320" y="128" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">Iron / steel</text><text x="320" y="155" text-anchor="middle" fill="#fff" font-size="18">Fe = 0</text>
+  <rect x="470" y="90" width="150" height="80" rx="14" fill="var(--rust)"/><text x="545" y="128" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">Rust</text><text x="545" y="155" text-anchor="middle" fill="#fff" font-size="18">Fe = +3</text>
+  <path d="M175 130 H238" stroke="var(--red)" stroke-width="6"/><path d="M232 120 l12 10 -12 10z" fill="var(--red)"/>
+  <path d="M400 130 H463" stroke="var(--ox)" stroke-width="6"/><path d="M457 120 l12 10 -12 10z" fill="var(--ox)"/>
+  <text x="208" y="70" text-anchor="middle" class="tr">REDUCTION</text><text x="208" y="200" text-anchor="middle" class="tm">blast furnace</text><text x="208" y="222" text-anchor="middle" class="tm">(costs energy)</text>
+  <text x="432" y="70" text-anchor="middle" class="to">OXIDATION</text><text x="432" y="200" text-anchor="middle" class="tm">corrosion</text><text x="432" y="222" text-anchor="middle" class="tm">(happens by itself)</text>
+  <path d="M545 175 Q545 250 320 250 Q95 250 95 175" fill="none" stroke="var(--steel2)" stroke-width="3" stroke-dasharray="7 7"/>
+ </svg></div>
+ <p>Rust is chemically almost the same thing as the ore we started with. Iron "wants" to be bonded to oxygen, so given the chance, it goes back.</p>
+</section>
+<section class="step">
+ <h2>Rust lab: what does corrosion need?</h2>
+ <p>Turn the ingredients on and off and change the temperature. Watch how fast the nail rusts.</p>
+ <div class="pic"><svg viewBox="0 0 640 230" role="img" aria-label="A steel nail with rust spots that depend on the conditions chosen.">
+  <path d="M60 100 H520 L590 115 L520 130 H60 Z" fill="#9aa4ab"/>
+  <rect x="40" y="80" width="26" height="70" rx="4" fill="#7b8792"/>
+  <g id="nailRust"></g>
+  <text id="labT" x="320" y="200" text-anchor="middle" class="t"></text>
+ </svg></div>
+ <div class="row">
+  <button type="button" class="toggle" aria-pressed="true" disabled>🔩 Metal (always here)</button>
+  <button type="button" class="toggle" aria-pressed="true" id="tW">💧 Water</button>
+  <button type="button" class="toggle" aria-pressed="true" id="tO">🌬 Oxygen</button>
+  <button type="button" class="toggle" aria-pressed="false" id="tS">🧂 Salt (electrolyte)</button>
+ </div>
+ <label for="temp"><b>Temperature: <span id="tempV">20</span> °C</b></label>
+ <input type="range" id="temp" min="0" max="40" value="20">
+ <p><b>Rusting speed:</b></p><div class="meter"><i id="rustM"></i></div>
+ <p class="readout" id="labRead" aria-live="polite"></p>
+ <div class="grid">
+  <div class="card">🔩 <b>Metal</b>: iron or steel must be present</div>
+  <div class="card">💧 <b>Water</b>: moisture lets ions move and reactions happen</div>
+  <div class="card">🌬 <b>Oxygen</b>: reacts with iron to form rust</div>
+  <div class="card">🧂 <b>Electrolyte</b>: conducts electricity (salt water, wet soil, deicing salts)</div>
+ </div>
+</section>
+<section class="step">
+ <h2>Inside one drop of water</h2>
+ <p>Rusting is a tiny battery! Part of the iron acts as an <b>anode</b> and another part acts as a <b>cathode</b>. Go through it one piece at a time.</p>
+ <div class="walk" id="dropWalk">
+  <div class="pic"><svg viewBox="0 0 640 400" role="img" aria-label="Water drop on iron showing the anode, electron flow, cathode and rust formation.">
+   <path d="M30 250 Q320 40 610 250 Z" fill="#5aa7c9" opacity=".35"/>
+   <path d="M20 250 H140 Q160 300 185 300 Q205 300 220 250 H620 V370 H20 Z" fill="#9aa4ab"/>
+   <text x="60" y="355" class="t" style="fill:#1b2530">iron</text>
+   <text x="470" y="200" class="tm">water drop</text>
+   <g class="hl" id="h1"><text x="180" y="340" text-anchor="middle" class="to">ANODE</text><circle cx="182" cy="285" r="30" fill="none" stroke="var(--ox)" stroke-width="5"/><text x="140" y="390" class="to">Fe → Fe²⁺ + 2e⁻</text></g>
+   <g class="hl" id="h2"><path d="M182 305 C 290 360, 440 360, 530 300" fill="none" stroke="var(--e)" stroke-width="5" stroke-dasharray="10 8"/>
+    <circle r="12" fill="var(--e)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M182 305 C 290 360, 440 360, 530 300"/></circle><text x="350" y="345" text-anchor="middle" class="te">e⁻ travel through the iron</text></g>
+   <g class="hl" id="h3"><text x="540" y="340" text-anchor="middle" class="tr">CATHODE</text><path d="M560 110 C 560 180, 545 220, 530 245" fill="none" stroke="var(--red)" stroke-width="5"/><text x="560" y="100" text-anchor="middle" class="tr">O₂</text><text x="380" y="390" class="tr">O₂ + 4H⁺ + 4e⁻ → 2H₂O</text></g>
+   <g class="hl" id="h4"><path d="M190 270 C 190 220, 240 200, 290 205" fill="none" stroke="var(--ox)" stroke-width="4"/><text x="200" y="195" class="to">Fe²⁺</text>
+    <path d="M290 250 Q300 205 340 200 Q370 180 400 202 Q430 205 440 250 Z" fill="var(--rust)"/><text x="365" y="238" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">Rust</text><text x="365" y="285" text-anchor="middle" style="fill:#1b2530;font-size:18px;font-weight:700">Fe₂O₃·xH₂O</text></g>
+  </svg></div>
+  <div class="wtext" aria-live="polite"></div>
+  <div class="wctl"><button type="button" class="wprev">← Back</button><button type="button" class="primary wnext">Next →</button><span class="wcount"></span></div>
+  <div class="walk-step"><b>A drop of water sits on iron.</b> The water has oxygen dissolved in it, and maybe some salt. That makes it an <b>electrolyte</b>, a liquid ions can move through.</div>
+  <div class="walk-step"><b>The anode.</b> At one spot (under the middle of the drop), iron atoms <span class="ox">lose electrons</span>:<br><span class="eq">Fe(s) → Fe²⁺(aq) + 2e⁻</span>Iron dissolves into the water and leaves a <b>pit</b>. This is the oxidation.</div>
+  <div class="walk-step"><b>The electrons travel through the iron</b> to a different spot, usually near the edge of the drop where there's plenty of oxygen. The iron itself is the "wire."</div>
+  <div class="walk-step"><b>The cathode.</b> There, oxygen <span class="re">gains the electrons</span>:<br><span class="eq">O₂(g) + 4H⁺(aq) + 4e⁻ → 2H₂O(l)</span>This is the reduction. Notice that the cathode needs <b>4</b> electrons and each Fe gives <b>2</b>, so <b>2 Fe atoms</b> are used up for every O₂. The electrons have to cancel!</div>
+  <div class="walk-step"><b>Rust forms.</b> The Fe²⁺ ions drift through the water, meet more oxygen, and form <b>rust: Fe₂O₃·xH₂O</b>. The "·xH₂O" means rust has water built into it. The rust ends up a little away from the pit, which is why the metal gets eaten in one spot and rust piles up in another.</div>
+ </div>
+ <div class="check" data-a="0" data-why="The anode is where oxidation happens, so that's where iron is lost (the pit). The answer on the slide is ANODE.">
+  <p>Where on the iron does the metal actually get eaten away?</p>
+  <div class="opts"><button>At the anode</button><button>At the cathode</button><button>Everywhere equally</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Rebar inside concrete</h2>
+ <p>Rust takes up <b>more space</b> than the steel it came from. Inside concrete, that's a big problem. Drag the slider through the years.</p>
+ <div class="pic"><svg viewBox="0 0 640 320" role="img" aria-label="Concrete with a rebar bar. Rust grows around it, cracks the concrete, and eventually breaks off a piece.">
+  <path id="conc" d="M120 40 H250 L300 120 L360 110 L400 40 H520 V290 H120 Z" fill="#b9b4aa"/>
+  <path id="chunk" d="M250 40 L300 120 L360 110 L400 40 Z" fill="#b9b4aa" class="mv"/>
+  <circle id="rbRust" cx="320" cy="170" r="45" fill="var(--rust)"/>
+  <circle cx="320" cy="170" r="45" fill="#5f6b76" id="rbSteel"/>
+  <g id="cracks" stroke="#2a2a2a" stroke-width="4" fill="none" opacity="0"><path d="M320 120 L300 80 L315 40"/><path d="M370 175 L430 160 L520 180"/><path d="M290 210 L240 260 L250 290"/></g>
+  <path id="stain" d="M330 215 Q338 260 326 290" stroke="var(--rust)" stroke-width="10" fill="none" opacity="0"/>
+  <text id="rbT" x="320" y="315" text-anchor="middle" class="t"></text>
+ </svg></div>
+ <input type="range" id="rb" min="0" max="3" value="0" step="1" aria-label="Stage">
+ <p class="readout" id="rbRead" aria-live="polite"></p>
+ <p class="small">Spalling = pieces of concrete breaking off the surface.</p>
+</section>
+<section class="step">
+ <h2>Real-world corrosion (and the Boston example)</h2>
+ <div class="grid">
+  <div class="card">🧱 <b>Corroded rebar</b>: steel inside concrete rusts if water and salts get in.</div>
+  <div class="card">🚰 <b>Buried pipes</b>: soil moisture and dissolved ions promote corrosion underground.</div>
+  <div class="card">🌉 <b>Bridge decks</b>: road salt and water attack the reinforcing steel.</div>
+  <div class="card">🌊 <b>Marine structures</b>: seawater is an excellent electrolyte.</div>
+ </div>
+ <div class="pic" style="text-align:center"><span class="big">🔩 Steel + 💧 Water + 🌬 Oxygen + 🧂 Salt = <span class="ox">FASTER CORROSION</span></span><p class="small" style="margin:6px auto 0">Boston example: winter road salt creates ideal conditions for corrosion.</p></div>
+ <div class="callout"><b>Why is salt so bad?</b> <b>Chloride ions (Cl⁻) break through oxide layers and increase the corrosion rate.</b> Salt water is also a great electrolyte, so ions move easily. And remember, corrosion is also <b>faster at higher temperatures</b>.</div>
+ <div class="check" data-a="2" data-why="Chloride ions from the salt break through protective oxide layers and make an excellent electrolyte.">
+  <p>Why do Boston bridges corrode faster in winter?</p>
+  <div class="opts"><button>The cold speeds up rusting</button><button>Snow has extra oxygen</button><button>Road salt: chloride ions break oxide layers and act as an electrolyte</button></div>
+ </div>
+ <div class="check" data-a="1" data-why="Corrosion needs oxygen at the surface. No oxygen means very little rust. That's the slide's airtight-container point.">
+  <p>Iron is sealed in water inside a perfectly airtight container. What happens?</p>
+  <div class="opts"><button>It rusts very fast</button><button>It shouldn't corrode much, because there's no oxygen</button><button>It turns into steel</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Stainless steel: the self-healing shield</h2>
+ <p>Stainless steel contains <b>at least 10–12% chromium (Cr)</b>. Chromium grabs oxygen instantly and forms a super-thin layer of <b>chromium oxide, Cr₂O₃</b>. Unlike rust, this layer <b>sticks tightly</b> to the surface and blocks oxygen and water. Scratch both pieces and watch.</p>
+ <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Ordinary steel and stainless steel both get scratched. Ordinary steel rusts in the scratch; the stainless film grows back.">
+  <rect x="30" y="120" width="260" height="140" fill="#9aa4ab"/>
+  <rect x="350" y="120" width="260" height="140" fill="#b9c1c8"/>
+  <rect x="350" y="112" width="260" height="9" fill="#2fae6a" id="film"/>
+  <path id="notchO" d="M140 119 L160 152 L180 119 Z" fill="var(--soft)" opacity="0"/>
+  <path id="notchS" d="M460 111 L480 152 L500 111 Z" fill="var(--soft)" opacity="0"/>
+  <path id="healFilm" d="M458 116 L480 150 L502 116" stroke="#2fae6a" stroke-width="7" fill="none" opacity="0"/>
+  <g id="ordRust" opacity="0"><path d="M135 119 Q160 95 185 119 L160 152 Z" fill="var(--rust)"/></g>
+  <g id="ordSpots" opacity="0" fill="var(--rust)"><circle cx="110" cy="118" r="9"/><circle cx="205" cy="117" r="11"/><circle cx="228" cy="119" r="7"/><circle cx="90" cy="119" r="6"/></g>
+  <text x="160" y="40" text-anchor="middle" class="t">ordinary steel</text>
+  <text x="480" y="40" text-anchor="middle" class="t">stainless steel</text>
+  <text x="480" y="90" text-anchor="middle" style="fill:#2fae6a;font-size:17px;font-weight:700">Cr₂O₃ film (drawn thick)</text>
+  <text id="scrT1" x="160" y="290" text-anchor="middle" class="tm"></text>
+  <text id="scrT2" x="480" y="290" text-anchor="middle" class="tm"></text>
+ </svg></div>
+ <div class="row"><button type="button" class="primary" id="scratch">🔪 Scratch both</button><button type="button" id="scratchReset">Reset</button></div>
+ <p class="readout" id="scrRead" aria-live="polite"></p>
+ <p>You'll find stainless in handrails, cladding, kitchens, and labs. <b>Corten (weathering) steel</b> is another alloy with this kind of protective oxide: its rust layer sticks and protects the steel underneath instead of flaking off.</p>
+ <div class="check" data-a="1" data-why="At least 10–12% chromium forms an adherent, self-repairing Cr₂O₃ layer.">
+  <p>Why doesn't stainless steel rust like ordinary steel?</p>
+  <div class="opts"><button>It has no iron in it</button><button>Its chromium forms a thin Cr₂O₃ layer that sticks and repairs itself</button><button>It's painted at the factory</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Stainless steel's weakness: chloride (salt)</h2>
+ <p>Stainless isn't invincible. Splash on some salt water and watch what the chloride ions do.</p>
+ <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Chloride ions land on the chromium oxide film, dissolve it, and a pit forms in the steel.">
+  <rect id="saltWater" x="40" y="40" width="560" height="92" fill="#5aa7c9" opacity="0"/>
+  <rect x="40" y="140" width="560" height="130" fill="#b9c1c8"/>
+  <rect x="40" y="132" width="560" height="9" fill="#2fae6a"/>
+  <rect id="filmGap" x="285" y="131" width="70" height="11" fill="#5aa7c9" opacity="0"/>
+  <path id="pit" d="M290 140 Q320 140 350 140 Z" fill="#5aa7c9"/>
+  <g id="clIons"></g>
+  <text id="pitT" x="320" y="292" text-anchor="middle" class="to" opacity="0">pit: free iron exposed and corroding</text>
+  <text x="600" y="210" text-anchor="end" class="tm" style="fill:#1b2530">stainless steel</text>
+ </svg></div>
+ <div class="row"><button type="button" class="primary" id="splash">🌊 Splash salt water</button><button type="button" id="splashReset">Reset</button></div>
+ <ol>
+  <li>Chromium has a very high affinity for oxygen, so it forms the passive Cr₂O₃ film right away.</li>
+  <li><b>Chloride ions (Cl⁻)</b> from wet, humid, salty places <b>combine with Cr</b> and form <b>soluble chromium chloride</b>. In other words, it dissolves.</li>
+  <li>As the Cr dissolves, <b>free iron (Fe) is exposed and corrodes</b>, leaving small pits.</li>
+ </ol>
+</section>
+<section class="step">
+ <h2>Sacrificial anode: "sacrifice the zinc, save the steel"</h2>
+ <p>Connect the steel to a metal that's <b>easier to oxidize</b>, like zinc. The redox reaction happens at the easy-to-oxidize metal first. Zinc becomes the <span class="ox">anode</span> and corrodes, while the steel becomes the <span class="re">cathode</span> and is protected. <b>No power source is needed.</b></p>
+ <div class="pic"><svg viewBox="0 0 640 330" role="img" aria-label="Buried steel pipe connected by a wire to a zinc block. Over time the zinc gets used up while the pipe stays clean.">
+  <rect x="0" y="40" width="640" height="290" fill="#d9b88f"/><rect x="0" y="34" width="640" height="10" fill="#6fa35a"/>
+  <rect x="40" y="130" width="380" height="60" rx="30" fill="#8f9aa3"/>
+  <g id="pipeRust"></g>
+  <path id="saWire" d="M400 160 H520 V210" fill="none" stroke="var(--ink)" stroke-width="4"/>
+  <rect id="zincBlk" x="485" y="210" width="70" height="100" rx="6" fill="#a8b1b8"/>
+  <g id="saE"><circle r="8" fill="var(--e)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M520 210 V160 H400"/></circle><circle r="8" fill="var(--e)"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite" path="M520 210 V160 H400"/></circle></g>
+  <text x="230" y="225" text-anchor="middle" class="t" style="fill:#1b2530">steel pipe (cathode)</text>
+  <text id="zincLab" x="520" y="325" text-anchor="middle" class="t" style="fill:#1b2530">zinc (anode)</text>
+  <text id="saYear" x="20" y="80" class="tb" style="fill:#1b2530">Year 0</text>
+ </svg></div>
+ <div class="row"><button type="button" class="toggle" aria-pressed="true" id="saOn">Zinc anode attached</button></div>
+ <label for="saYears"><b>Years in the ground:</b></label>
+ <input type="range" id="saYears" min="0" max="20" value="0">
+ <p class="readout" id="saRead" aria-live="polite"></p>
+ <p class="eq">Fe²⁺(aq) + Zn(s) → Fe(s) + Zn²⁺(aq)</p>
+ <div class="grid">
+  <div class="card"><b>Galvanized steel</b> = steel coated in zinc. Used in guardrails, steel roofing, utility poles, highway barriers, and structural steel.</div>
+  <div class="card"><b>Zinc anodes</b> protect underground and underwater pipelines, water heaters (anode rods), storage tanks, and ship hulls.</div>
+ </div>
+ <div class="check" data-a="2" data-why="Zinc is more reactive than steel, so it corrodes first and protects the steel. That's why it's called sacrificial.">
+  <p>Why do engineers deliberately let the zinc corrode?</p>
+  <div class="opts"><button>Zinc is cheap to replace with steel</button><button>Zinc makes the soil drier</button><button>Zinc is more reactive, so it corrodes instead of the steel</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Impressed current: plug in the protection</h2>
+ <p>In corrosive conditions, something nearby "wants to be reduced," which means it wants to gain electrons, and normally it takes them from the iron. With <b>impressed current</b>, we <b>apply an electric current</b> so that chemical gets its electrons from the power supply instead. <b>The Fe is not oxidized.</b></p>
+ <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Pipe connected to a power supply. When the power is on, electrons flow into the pipe and it does not rust.">
+  <rect x="0" y="90" width="640" height="210" fill="#d9b88f"/><rect x="0" y="84" width="640" height="10" fill="#6fa35a"/>
+  <rect x="440" y="20" width="120" height="60" rx="8" fill="#3b4650"/><text x="500" y="57" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">⚡ power</text>
+  <circle id="icLight" cx="548" cy="32" r="6" fill="#555"/>
+  <path d="M470 80 V180 H420" fill="none" stroke="var(--ink)" stroke-width="4"/>
+  <rect x="40" y="150" width="380" height="60" rx="30" fill="#8f9aa3"/>
+  <g id="icRust"></g>
+  <g id="icE" opacity="0"><circle r="8" fill="var(--e)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M470 80 V180 H420"/></circle><circle r="8" fill="var(--e)"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite" path="M470 80 V180 H420"/></circle></g>
+  <text x="230" y="245" text-anchor="middle" class="t" style="fill:#1b2530">buried steel pipeline</text>
+ </svg></div>
+ <div class="row"><button type="button" class="toggle" aria-pressed="false" id="icOn">⚡ Power OFF</button></div>
+ <label for="icYears"><b>Years:</b></label><input type="range" id="icYears" min="0" max="20" value="10">
+ <p class="readout" id="icRead" aria-live="polite"></p>
+ <div class="check" data-a="1" data-why="Impressed current needs a power source. A sacrificial anode doesn't.">
+  <p>Which method needs an outside power source?</p>
+  <div class="opts"><button>Sacrificial anode</button><button>Impressed current</button><button>Galvanizing</button></div>
+ </div>
+</section>
+<section class="step">
+ <h2>Coatings: inorganic vs organic</h2>
+ <p>Coatings work by sealing out the water and oxygen that corrosion needs. Test each one.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+  <div class="card cfg"><h3>Inorganic</h3><p class="small" style="margin:0 0 6px">1. Glass · 2. Enamel/ceramic · 3. Cement</p>
+   <svg viewBox="0 0 220 130" aria-label="Steel with a hard glassy coating"><rect x="10" y="70" width="200" height="50" fill="#9aa4ab"/><rect x="10" y="45" width="200" height="25" fill="#dbe9f2" stroke="#9fbfd2"/><path id="crk" d="M100 45 L95 55 L105 62 L100 70" stroke="#333" stroke-width="3" fill="none" opacity="0"/><circle id="crkRust" cx="100" cy="75" r="0" fill="var(--rust)"/><circle id="crkDrop" cx="100" cy="20" r="8" fill="#5aa7c9" opacity="0"/></svg>
+   <button type="button" id="hit">🔨 Hit it</button>
+   <p class="small" id="hitT" style="margin-top:8px">Great seal, but <b>brittle</b>.</p></div>
+  <div class="card cfg"><h3>Organic: paint</h3><p class="small" style="margin:0 0 6px">pigment in a polymer solution</p>
+   <svg viewBox="0 0 220 130" aria-label="Steel with a thin paint layer"><rect x="10" y="70" width="200" height="50" fill="#9aa4ab"/><rect x="10" y="62" width="200" height="8" fill="#3d6fd6"/><rect id="scr" x="96" y="61" width="12" height="10" fill="var(--soft)" opacity="0"/><circle id="scrRust" cx="102" cy="72" r="0" fill="var(--rust)"/></svg>
+   <button type="button" id="scrBtn">🔪 Scratch it</button>
+   <p class="small" id="scrT" style="margin-top:8px">The solvent evaporates and leaves a polymer film with trapped pigment.</p></div>
+  <div class="card cfg"><h3>Organic: polymer film</h3><p class="small" style="margin:0 0 6px">epoxy, PVC, rubber</p>
+   <svg viewBox="0 0 220 130" aria-label="Steel with a thick flexible polymer film"><g id="poly" class="bend"><rect x="10" y="70" width="200" height="50" fill="#9aa4ab"/><rect x="10" y="50" width="200" height="20" rx="4" fill="#2f6b4f"/></g></svg>
+   <button type="button" id="bendBtn">🤸 Bend it</button>
+   <p class="small" id="bendT" style="margin-top:8px">Thicker and more flexible than paint.</p></div>
+ </div>
+ <table class="stack" style="margin-top:14px">
+  <thead><tr><th>Type</th><th>Examples</th><th>Good</th><th>Bad</th></tr></thead>
+  <tbody>
+   <tr><td><b>Inorganic</b></td><td>glass, enamel/ceramic, cement</td><td>seal out water and oxygen</td><td>brittle: <b>once they crack, protection is lost</b></td></tr>
+   <tr><td><b>Paint</b></td><td>pigment + polymer</td><td>inhibits corrosion and bonds well to the surface</td><td>scratches and tears = lost protection; <b>not good for buried materials</b></td></tr>
+   <tr><td><b>Polymer films</b></td><td>epoxy (C–O–C links between monomers), PVC (polyvinyl chloride), rubber (polyisoprene/polybutadiene)</td><td><b>thicker and more flexible</b> than paint; used in corrosive environments</td><td>—</td></tr>
+  </tbody>
+ </table>
+</section>
+<section class="step">
+ <h2>later in this topic check</h2>
+ <div class="check" data-a="1" data-why="Chloride ions dissolve the chromium (soluble chromium chloride), which exposes the iron.">
+  <p>What's stainless steel's main weakness?</p>
+  <div class="opts"><button>Heat</button><button>Chloride ions (salt) dissolve the Cr and expose the iron</button><button>Magnets</button></div>
+ </div>
+ <div class="check" data-a="0" data-why="Inorganic coatings (glass, enamel, cement) are brittle. Once cracked, protection is lost.">
+  <p>Which coatings protect well but are brittle?</p>
+  <div class="opts"><button>Inorganic: glass, enamel, cement</button><button>Polymer films</button><button>Rubber</button></div>
+ </div>
+ <div class="check" data-a="2" data-why="Copper is below iron in the series, so iron is the more reactive one and it corrodes.">
+  <p>Iron is connected to copper in salt water. Which one corrodes?</p>
+  <div class="opts"><button>Copper</button><button>Neither</button><button>Iron</button></div>
+ </div>
+ <div class="check" data-a="1" data-why="Paint gets scratched and isn't good for buried materials. Polymer films or cathodic protection are better choices there.">
+  <p>Which is a bad choice for a buried pipe on its own?</p>
+  <div class="opts"><button>A zinc sacrificial anode</button><button>Paint</button><button>Impressed current</button></div>
+ </div>
+</section>
+<div class="vaultbox" aria-hidden="true"><section class="vault">
+ <h2>The "classic" definition: oxygen and hydrogen</h2>
+ <p>Before chemists knew about electrons, they used a simpler rule. Your slides teach it too:</p>
+ <div class="grid">
+  <div class="card"><span class="tag o">Oxidation</span><p style="margin:.4em 0 0">= <b>gaining O</b> atoms or <b>losing H</b> atoms</p></div>
+  <div class="card"><span class="tag r">Reduction</span><p style="margin:.4em 0 0">= <b>losing O</b> atoms or <b>gaining H</b> atoms</p></div>
+ </div>
+ <div class="pic"><svg viewBox="0 0 640 250" role="img" aria-label="Methane plus two oxygen molecules makes carbon dioxide and two water molecules.">
+  <g><circle cx="80" cy="110" r="26" fill="#333"/><text x="80" y="118" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">C</text>
+   <g fill="#fff" stroke="var(--ink)" stroke-width="2"><circle cx="80" cy="66" r="14"/><circle cx="80" cy="154" r="14"/><circle cx="36" cy="110" r="14"/><circle cx="124" cy="110" r="14"/></g>
+   <text x="80" y="205" text-anchor="middle" class="t">CH₄</text></g>
+  <text x="165" y="120" class="tb">+</text>
+  <g><circle cx="215" cy="90" r="20" fill="#d64545"/><circle cx="249" cy="90" r="20" fill="#d64545"/><circle cx="215" cy="140" r="20" fill="#d64545"/><circle cx="249" cy="140" r="20" fill="#d64545"/><text x="232" y="205" text-anchor="middle" class="t">2 O₂</text></g>
+  <text x="300" y="120" class="tb">→</text>
+  <g><circle cx="380" cy="110" r="24" fill="#333"/><circle cx="342" cy="110" r="18" fill="#d64545"/><circle cx="418" cy="110" r="18" fill="#d64545"/><text x="380" y="205" text-anchor="middle" class="t">CO₂</text></g>
+  <text x="455" y="120" class="tb">+</text>
+  <g><circle cx="530" cy="90" r="20" fill="#d64545"/><circle cx="510" cy="74" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="550" cy="74" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+   <circle cx="580" cy="150" r="20" fill="#d64545"/><circle cx="560" cy="134" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="600" cy="134" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="555" y="205" text-anchor="middle" class="t">2 H₂O</text></g>
+  <text x="80" y="240" text-anchor="middle" class="to">gains O, loses H</text>
+  <text x="232" y="240" text-anchor="middle" class="tr">gains H</text>
+  <text x="440" y="240" class="tm">black = C · red = O · white = H</text>
+ </svg></div>
+ <p>Methane (CH₄) <b>gains oxygen and loses its hydrogens</b>, so it's <span class="ox">oxidized</span>. The oxygen <b>gains hydrogen</b> (it ends up in water), so it's <span class="re">reduced</span>. Both definitions give the same answer.</p>
+ <div class="check" data-a="1" data-why="Rust (Fe₂O₃) has oxygen in it. Iron gained O, so iron is oxidized.">
+  <p>Iron (Fe) turns into rust (Fe₂O₃). Using the oxygen rule, iron is…</p>
+  <div class="opts"><button>reduced</button><button>oxidized</button><button>neither</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Lesson 2 check</h2>
+ <div class="check" data-a="1" data-why="OIL: Oxidation Is Loss of electrons.">
+  <p>Oxidation means…</p>
+  <div class="opts"><button>gaining electrons</button><button>losing electrons</button><button>gaining protons</button></div>
+ </div>
+ <div class="check" data-a="0" data-why="Cu²⁺ takes the electrons (it's reduced), which makes it the oxidizing agent.">
+  <p>In Zn + Cu²⁺ → Zn²⁺ + Cu, the oxidizing agent is…</p>
+  <div class="opts"><button>Cu²⁺</button><button>Zn</button><button>Zn²⁺</button></div>
+ </div>
+ <div class="check" data-a="2" data-why="Redox always comes as a pair: whatever one side loses, the other side gains.">
+  <p>Can oxidation happen without reduction?</p>
+  <div class="opts"><button>Yes, often</button><button>Only in batteries</button><button>No, they always happen together</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Think of it as an electron score</h2>
+ <p>Slide the bar. A <b>positive</b> number means the atom has <span class="ox">lost</span> electrons. A <b>negative</b> number means it has <span class="re">gained</span> them. Zero means it's even.</p>
+ <div class="pic"><svg viewBox="0 0 640 200" role="img" aria-label="Number line from minus 3 to plus 3 with a marker.">
+  <line x1="50" y1="110" x2="590" y2="110" stroke="var(--ink)" stroke-width="4"/>
+  <g id="ticks"></g>
+  <g id="nl-mark"><path d="M320 80 l-14 -24 h28z" fill="var(--e)"/><circle cx="320" cy="110" r="12" fill="var(--e)"/></g>
+  <text x="80" y="185" class="tr">← gained electrons</text>
+  <text x="560" y="185" text-anchor="end" class="to">lost electrons →</text>
+ </svg></div>
+ <input type="range" id="nl" min="-3" max="3" value="0" step="1" aria-label="Oxidation number">
+ <p class="readout" id="nlr" aria-live="polite"></p>
+</section>
+<section class="vault">
+ <h2>Up = oxidized. Down = reduced.</h2>
+ <p>Here's the shortcut you'll use the most: <b>if an atom's oxidation number goes UP, it was <span class="ox">oxidized</span>. If it goes DOWN, it was <span class="re">reduced</span></b>. ("Reduced" literally means the number got smaller.) Try each example.</p>
+ <div class="pic"><svg viewBox="0 0 640 330" role="img" aria-label="A vertical scale from minus 3 to plus 3 with an elevator showing an atom's oxidation number moving up or down.">
+  <line x1="200" y1="30" x2="200" y2="300" stroke="var(--ink)" stroke-width="4"/>
+  <g id="vticks"></g>
+  <g id="lift"><rect x="225" y="148" width="120" height="44" rx="10" fill="var(--e)"/><text id="liftT" x="285" y="178" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">Fe</text></g>
+  <text id="liftR" x="390" y="175" class="tb">pick one ↓</text>
+ </svg></div>
+ <div class="row" id="liftBtns">
+  <button type="button" data-l="Fe,0,3">Fe: 0 → +3 (rusting)</button>
+  <button type="button" data-l="O,0,-2">O: 0 → −2 (rusting)</button>
+  <button type="button" data-l="Cu,2,0">Cu: +2 → 0</button>
+  <button type="button" data-l="V,2,3">V: +2 → +3</button>
+  <button type="button" data-l="S,0,-2">S: 0 → −2</button>
+ </div>
+ <p class="readout" id="liftRead" aria-live="polite"></p>
+</section>
+<section class="vault">
+ <h2>Rule a: a pure element alone = 0</h2>
+ <p>If an element is by itself (not combined with a different element), its oxidation number is <b>0</b>. That includes molecules made of the same atom twice, like O₂ and N₂.</p>
+ <div class="pic"><svg viewBox="0 0 640 200" role="img" aria-label="Iron metal block, an O2 molecule, an N2 molecule and a zinc bar, each labelled zero.">
+  <rect x="40" y="50" width="110" height="80" rx="8" fill="#8f9aa3"/><text x="95" y="100" text-anchor="middle" fill="#fff" font-size="26" font-weight="800">Fe</text>
+  <circle cx="230" cy="90" r="30" fill="#d64545"/><circle cx="276" cy="90" r="30" fill="#d64545"/><text x="253" y="99" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">O₂</text>
+  <circle cx="380" cy="90" r="30" fill="#4a6fd6"/><circle cx="426" cy="90" r="30" fill="#4a6fd6"/><text x="403" y="99" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">N₂</text>
+  <rect x="510" y="40" width="70" height="100" rx="8" fill="#a8b1b8"/><text x="545" y="100" text-anchor="middle" fill="#1b2530" font-size="26" font-weight="800">Zn</text>
+  <g class="tb" text-anchor="middle"><text x="95" y="180">0</text><text x="253" y="180">0</text><text x="403" y="180">0</text><text x="545" y="180">0</text></g>
+ </svg></div>
+ <div class="check" data-a="0" data-why="Copper metal by itself is a pure element, so its number is 0.">
+  <p>What's the oxidation number of copper in Cu(s), a solid copper wire?</p>
+  <div class="opts"><button>0</button><button>+2</button><button>+1</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Rules b, c, d: oxygen, halogens, hydrogen</h2>
+ <p>Some atoms almost always have the same number. Memorize these three, then flip each card for the exceptions.</p>
+ <div class="grid">
+  <button type="button" class="flip"><span class="front" style="color:#d64545">O = −2</span><span class="hint">usually… tap for exceptions</span><span class="back">Oxygen is <b>−2</b> almost always (H₂O: O = −2).<br><b>Exception:</b> in peroxide, H₂O₂, O = <b>−1</b>. And O₂ alone = 0.</span></button>
+  <button type="button" class="flip"><span class="front" style="color:#3a9a4a">Halogens = −1</span><span class="hint">F, Cl, Br, I… tap for more</span><span class="back">Halogens are <b>−1</b> (NaCl: Cl = −1, HBr: Br = −1)…<br><b>unless</b> they're bonded to O or F.</span></button>
+  <button type="button" class="flip"><span class="front">H = +1</span><span class="hint">usually… tap for exceptions</span><span class="back">Hydrogen is <b>+1</b> (H₂O: H = +1).<br><b>Exceptions:</b> H₂ alone = 0. Bonded to a metal (NaH), H = <b>−1</b>.</span></button>
+ </div>
+ <div class="check" data-a="2" data-why="Peroxide is the special case: each O is −1.">
+  <p>In H₂O₂ (hydrogen peroxide), oxygen is…</p>
+  <div class="opts"><button>−2</button><button>0</button><button>−1</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Rule e: a single-atom ion = its charge</h2>
+ <p>If it's just <b>one atom with a charge</b>, the oxidation number is that charge. Easy.</p>
+ <div class="grid">
+  <div class="card"><span class="big">Na⁺</span><br>= <b>+1</b></div>
+  <div class="card"><span class="big">Cd²⁺</span><br>= <b>+2</b></div>
+  <div class="card"><span class="big">Fe³⁺</span><br>= <b>+3</b></div>
+  <div class="card"><span class="big">N³⁻</span><br>= <b>−3</b></div>
+  <div class="card"><span class="big">F⁻</span><br>= <b>−1</b></div>
+ </div>
+ <div class="check" data-a="1" data-why="It's one atom with a 2+ charge, so +2.">
+  <p>What's the oxidation number of Fe²⁺?</p>
+  <div class="opts"><button>−2</button><button>+2</button><button>0</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Shortcut: the periodic table tells you</h2>
+ <p>The slide shows that each column (group) tends to have its own number. Tap a colored block.</p>
+ <div class="pic"><svg viewBox="0 0 640 250" role="img" aria-label="Simplified periodic table with groups coloured by typical oxidation number." class="pt">
+  <rect data-g="1" x="20" y="20" width="44" height="200" rx="6" fill="#6f8fd8"/>
+  <rect data-g="2" x="68" y="50" width="44" height="170" rx="6" fill="#8fb0ea"/>
+  <rect data-g="t" x="116" y="90" width="300" height="130" rx="6" fill="#9aa7b2"/>
+  <rect data-g="13" x="420" y="50" width="34" height="170" rx="6" fill="#b5d99c"/>
+  <rect data-g="14" x="458" y="50" width="34" height="170" rx="6" fill="#c9e3b5"/>
+  <rect data-g="15" x="496" y="50" width="34" height="170" rx="6" fill="#d9eccb"/>
+  <rect data-g="16" x="534" y="50" width="34" height="170" rx="6" fill="#e8d47a"/>
+  <rect data-g="17" x="572" y="50" width="34" height="170" rx="6" fill="#e9b96a"/>
+  <rect data-g="18" x="610" y="20" width="26" height="200" rx="6" fill="#f0a35a"/>
+  <g font-size="18" font-weight="800" fill="#1b2530" text-anchor="middle" pointer-events="none">
+   <text x="42" y="130">+1</text><text x="90" y="140">+2</text><text x="266" y="150">varies</text><text x="437" y="140">+3</text><text x="551" y="140">−2</text><text x="589" y="140">−1</text><text x="623" y="130">0</text></g>
+  <text x="320" y="245" text-anchor="middle" class="tm">group 1 · 2 · transition metals (3–12) · 13 · 14 · 15 · 16 · 17 · 18</text>
+ </svg></div>
+ <p class="readout" id="ptr" aria-live="polite">Tap a group.</p>
+</section>
+<section class="vault">
+ <h2>Your turn</h2>
+ <p>Type the oxidation number of the <b>bold</b> atom and press Check. Use + or − (for example <b>+3</b> or <b>-2</b>).</p>
+ <div class="numq" data-a="+4" data-why="2 O × (−2) = −4, so C = +4." data-hint="O is −2 each. What does C need to be for the total to be 0?"><label>C in <b>C</b>O₂</label><input type="text" inputmode="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="+2" data-why="One O = −2, so C = +2." data-hint="Only one oxygen this time."><label>C in <b>C</b>O</label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="+3" data-why="3 O = −6, so 2 Cr = +6 and each Cr = +3. (This is the film on stainless steel!)" data-hint="Two Cr atoms share the +6."><label>Cr in <b>Cr</b>₂O₃</label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="+4" data-why="Ca +2, 3 O = −6, so +2 + C − 6 = 0, which gives C = +4." data-hint="Ca is in group 2."><label>C in Ca<b>C</b>O₃ (limestone)</label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="+4" data-why="2 O = −4, so Si = +4." data-hint="Same pattern as CO₂."><label>Si in <b>Si</b>O₂ (sand)</label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="-1" data-why="Na is +1, so Cl = −1 (a halogen)." data-hint="Na is group 1."><label>Cl in Na<b>Cl</b></label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="+3" data-why="An ion with one atom: the number is the charge." data-hint="Rule e."><label><b>Al</b>³⁺</label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+</section>
+<section class="vault">
+ <h2>One important note</h2>
+ <div class="callout o"><b>An oxidation state is not the same as a charge.</b> It's a bookkeeping number that chemists use to track electrons. In H₂O, oxygen is "−2" on paper, but the water molecule doesn't actually contain an O²⁻ ion. The only time they match is a single-atom ion (rule e).</div>
+ <p>Here's the challenge question from the slides, which you'll meet again in Lesson 5:</p>
+ <div class="check" data-a="1" data-why="3 Fe + 4(−2) = 0 → 3 Fe = +8 → average +8/3. It's a fraction because magnetite is a MIX: one Fe²⁺ and two Fe³⁺ (2 + 3 + 3 = 8).">
+  <p>Magnetite is Fe₃O₄. If O is −2, what's the (average) oxidation number of Fe?</p>
+  <div class="opts"><button>+2</button><button>+8/3 (a mix of +2 and +3)</button><button>+3</button><button>+4</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>The experiment: zinc in blue copper solution</h2>
+ <p>Drop a zinc bar into blue copper(II) solution, which is full of Cu²⁺ ions. Drag the time slider and watch.</p>
+ <div class="pic"><svg viewBox="0 0 640 330" role="img" aria-label="Test tube with a zinc bar in blue copper solution. Over time, the blue fades and copper coats the zinc.">
+  <path d="M230 40 V270 Q230 310 270 310 H370 Q410 310 410 270 V40" fill="none" stroke="var(--steel)" stroke-width="4"/>
+  <path id="sol" d="M233 110 V270 Q233 307 270 307 H370 Q407 307 407 270 V110 Z" fill="#2f7fd6" opacity=".8"/>
+  <rect id="zn" x="300" y="20" width="40" height="270" rx="4" fill="#9aa4ab"/>
+  <g id="cuDots"></g>
+  <text x="440" y="160" class="t">zinc bar</text><path d="M436 155 H345" stroke="var(--ink)" stroke-width="2"/>
+  <text id="solLab" x="440" y="250" class="t">blue = Cu²⁺ ions</text>
+  <text id="tLab" x="40" y="60" class="tb">start</text>
+ </svg></div>
+ <input type="range" id="time" min="0" max="100" value="0" aria-label="Time">
+ <p class="readout" id="tRead" aria-live="polite"></p>
+ <p class="eq">Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</p>
+ <div class="check" data-a="2" data-why="Blue comes from Cu²⁺ ions. They're being turned into copper metal, so the blue disappears.">
+  <p>Why does the blue color fade?</p>
+  <div class="opts"><button>The zinc paints it</button><button>The water evaporates</button><button>The blue Cu²⁺ ions are used up as they turn into copper metal</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Split it into two halves</h2>
+ <p>To see exactly who loses and who gains, chemists write the reaction as two <b>half-reactions</b>:</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <div class="card" style="background:var(--oxs)"><span class="tag o">Oxidation half</span><p class="eq">Zn(s) → Zn²⁺(aq) + <span class="el">2e⁻</span></p><p>Zinc atoms <b>lose 2 electrons</b> and dissolve into the solution. Zn is <b>oxidized</b>.</p></div>
+  <div class="card" style="background:var(--reds)"><span class="tag r">Reduction half</span><p class="eq">Cu²⁺(aq) + <span class="el">2e⁻</span> → Cu(s)</p><p>Copper ions <b>gain 2 electrons</b> and become solid copper. Cu²⁺ is <b>reduced</b>.</p></div>
+ </div>
+ <div class="callout">Quick check: electrons on the <b>right</b> side = <b>lost</b> (oxidation). Electrons on the <b>left</b> side = <b>gained</b> (reduction).</div>
+ <div class="check" data-a="0" data-why="The electrons are written on the right side, so they were lost. That's oxidation.">
+  <p>Fe → Fe²⁺ + 2e⁻ is an…</p>
+  <div class="opts"><button>oxidation half-reaction</button><button>reduction half-reaction</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>The electrons HAVE to cancel</h2>
+ <p>Electrons don't appear from nowhere, so the number lost must equal the number gained. For zinc and copper, 2 lost = 2 gained ✔. If the numbers don't match, you multiply the halves until they do. Try this one (bonus practice):</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <div class="card" style="background:var(--oxs)"><p class="eq"><span id="ma">1</span> × ( Al → Al³⁺ + 3e⁻ )</p><div class="row"><button type="button" id="maM">−</button><button type="button" id="maP">+</button></div><p>electrons lost: <b id="la">3</b></p></div>
+  <div class="card" style="background:var(--reds)"><p class="eq"><span id="mb">1</span> × ( Cu²⁺ + 2e⁻ → Cu )</p><div class="row"><button type="button" id="mbM">−</button><button type="button" id="mbP">+</button></div><p>electrons gained: <b id="lb">2</b></p></div>
+ </div>
+ <p class="readout" id="balRead" aria-live="polite"></p>
+</section>
+<section class="vault">
+ <h2>Match them up</h2>
+ <div class="match" id="match">
+  <div class="mrow"><b>Anode</b><select data-a="ox"><option value="">choose…</option></select></div>
+  <div class="mrow"><b>Cathode</b><select data-a="red"><option value="">choose…</option></select></div>
+  <div class="mrow"><b>Electrolyte</b><select data-a="ions"><option value="">choose…</option></select></div>
+  <div class="mrow"><b>Electrons flow</b><select data-a="flow"><option value="">choose…</option></select></div>
+  <div class="mrow"><b>Corrosion</b><select data-a="det"><option value="">choose…</option></select></div>
+ </div>
+ <div class="row"><button type="button" class="primary" id="mcheck">Check my matches</button></div>
+ <p class="readout" id="mRead" aria-live="polite"></p>
+ <div class="check" data-a="1" data-why="The anode is where oxidation happens, so the anode metal loses electrons and dissolves away.">
+  <p>In a battery, which electrode gets eaten away?</p>
+  <div class="opts"><button>The cathode</button><button>The anode</button><button>The salt bridge</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>The rusting equation, with oxidation numbers</h2>
+ <p>Tap each part of the equation to reveal its oxidation numbers.</p>
+ <div class="pic" style="text-align:center">
+  <span class="eqtile"><button type="button" data-n="Fe = 0">4 Fe</button><span class="n"></span></span>
+  <span class="eqtile"><span class="big">+</span></span>
+  <span class="eqtile"><button type="button" data-n="O = 0">3 O₂</button><span class="n"></span></span>
+  <span class="eqtile"><span class="big">→</span></span>
+  <span class="eqtile"><button type="button" data-n="Fe = +3, O = −2">2 Fe₂O₃</button><span class="n"></span></span>
+ </div>
+ <p class="readout" id="rustRead" aria-live="polite"></p>
+ <div class="check" data-a="1" data-hint="Whose number went DOWN?" data-why="O goes from 0 to −2: down, so it's reduced. Fe goes 0 → +3: up, so it's oxidized. Electrons move from iron to oxygen.">
+  <p>In rusting, which one is <b>reduced</b>?</p>
+  <div class="opts"><button>Iron (Fe)</button><button>Oxygen (O₂)</button><button>Neither</button></div>
+ </div>
+</section>
+<section class="vault">
+ <h2>Why rust doesn't protect iron</h2>
+ <p>Some metals form an oxide skin that seals them (you'll see this in Part 4 below). <b>Iron oxide doesn't.</b> It <b>buckles, flakes, and falls off</b>, exposing fresh iron that rusts again. Press the button to fast-forward a year at a time.</p>
+ <div class="pic"><svg viewBox="0 0 640 300" role="img" aria-label="Cross-section of a steel plate. Each year a rust layer forms and flakes off, making the plate thinner.">
+  <rect id="plate" x="80" y="120" width="480" height="140" fill="#9aa4ab"/>
+  <rect id="rustLayer" x="80" y="100" width="480" height="20" fill="var(--rust)" opacity="0"/>
+  <g id="flakes"></g>
+  <text id="yearT" x="320" y="50" text-anchor="middle" class="tb">Year 0</text>
+  <text x="600" y="200" text-anchor="end" class="tm" style="fill:#1b2530">steel</text>
+ </svg></div>
+ <div class="row"><button type="button" class="ox" id="yearBtn">⏩ Wait a year</button><button type="button" id="yearReset">Reset</button></div>
+ <p class="readout" id="yearRead" aria-live="polite">Brand-new steel plate.</p>
+ <div class="callout o">In most situations, <b>iron oxide is not a protective coating</b>. So rust keeps going until something stops it.</div>
+</section>
+<section class="vault">
+ <h2>Three ways to fight rust</h2>
+ <p>The slide lists the options. Everything in this lesson fits into one of these:</p>
+ <div class="grid">
+  <div class="card"><span style="font-size:34px">🛡</span><h3>1. A self-made shield</h3><p style="margin:0">Use an <b>alloy that makes its own protective oxide</b>: stainless steel and Corten steel.</p></div>
+  <div class="card"><span style="font-size:34px">🔋</span><h3>2. Cathodic protection</h3><p style="margin:0">Make the steel the <b>cathode</b>, so it isn't oxidized. Do it with a <b>sacrificial</b> metal or an <b>impressed current</b>.</p></div>
+  <div class="card"><span style="font-size:34px">🖌</span><h3>3. A durable coating</h3><p style="margin:0">Seal out water and oxygen with <b>inorganic</b> or <b>organic</b> coatings.</p></div>
+ </div>
+ <div class="callout r">Remember from the battery step: the <b>anode</b> gets eaten (oxidized) and the <b>cathode</b> is safe (reduced). "Cathodic protection" just means <b>making the steel the cathode</b>.</div>
+</section>
+<section class="vault">
+ <h2>The activity series: who corrodes first?</h2>
+ <p>Metals near the <b>top</b> give up electrons easily: they're <span class="ox">easy to oxidize</span> (anodic). Metals near the <b>bottom</b> hold on tight: they're "noble" and <span class="re">hard to oxidize</span> (cathodic). <b>When two metals touch in an electrolyte, the higher one corrodes and protects the lower one.</b></p>
+ <div class="row"><label for="m1"><b>Connect</b></label><select id="m1"></select><label for="m2"><b>to</b></label><select id="m2"></select></div>
+ <p class="readout" id="verdict" aria-live="polite"></p>
+ <div class="ladder" id="ladder"></div>
+ <div class="callout"><b>Reading the professor's voltage table:</b> Na +2.71 (labeled "base, anodic, corrodes") … Zn +0.76, Fe +0.46 … H 0.0 (the reference) … Cu −0.34, Ag −0.80, Pt −1.20, Au −1.50 (labeled "noble, cathodic"). <b>The bigger the positive number in her table, the easier the metal is to oxidize.</b> So Na and Zn corrode easily, and gold basically never does.</div>
+ <div class="check" data-a="0" data-why="Zinc is above iron, so zinc is the anode and corrodes first. The steel is protected.">
+  <p>Zinc and steel (iron) are connected in wet soil. Which corrodes first?</p>
+  <div class="opts"><button>Zinc</button><button>Steel</button><button>Both the same</button></div>
+ </div>
+</section>
+</div>
+
+<div class="finish" hidden><h2>Topic 10 done! 🎉</h2><p style="margin:0 auto 12px">You can explain redox, find oxidation numbers, describe the blast furnace, explain corrosion, and pick the right protection method.</p><a class="btn primary" href="final.html#u10">Practice Topic 10 exam questions →</a></div>
+<div class="tools"><button type="button" id="showall">Show all steps</button><button type="button" id="restart">Start this topic over</button></div>
+<nav class="lessonnav" aria-label="Topics"></nav>
+</main>
+<footer><div class="wrap">Built from Prof. Y. Poya's CHEM-1000 lecture slides (Chemistry for the Built Environment). If anything here differs from your class notes, go with the professor. · <a href="tools.html">Chemistry tools</a> · <a href="cheatsheet.html">Cheat sheet</a></div></footer>
+<script src="assets/app.js"></script>
+<script>
+
+{
+ const e1=document.getElementById('e1'),e2=document.getElementById('e2'),zl=document.getElementById('znl'),cl=document.getElementById('cul'),zr=document.getElementById('znr'),cr=document.getElementById('cur'),eq=document.getElementById('passEq');
+ document.getElementById('pass').onclick=()=>{
+  e1.style.transform='translate(220px,0)';e2.style.transform='translate(215px,0)';
+  setTimeout(()=>{zl.textContent='Zn²⁺';cl.textContent='Cu';zr.textContent='LOST 2e⁻ → OXIDIZED';zr.style.fill='var(--ox)';cr.textContent='GAINED 2e⁻ → REDUCED';cr.style.fill='var(--red)';
+   eq.innerHTML='Zn + Cu²⁺ → Zn²⁺ + Cu';},1100);
+ };
+ document.getElementById('passReset').onclick=()=>{e1.style.transform='';e2.style.transform='';zl.textContent='Zn';cl.textContent='Cu²⁺';zr.textContent='has 2 electrons to give';zr.style.fill='';cr.textContent='wants 2 electrons';cr.style.fill='';eq.textContent='Zn + Cu²⁺ → ?'};
+}
+
+
+{
+ // number line
+ const ticks=document.getElementById('ticks');let t='';
+ for(let v=-3;v<=3;v++){const x=320+v*85;t+=`<line x1="${x}" y1="98" x2="${x}" y2="122" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="152" text-anchor="middle" class="tb" style="fill:${v>0?'var(--ox)':v<0?'var(--red)':'var(--ink)'}">${v>0?'+'+v:v<0?'−'+(-v):0}</text>`}
+ ticks.innerHTML=t;
+ const nl=document.getElementById('nl'),mk=document.getElementById('nl-mark'),nr=document.getElementById('nlr');
+ const upd=()=>{const v=+nl.value;mk.style.transform=`translateX(${v*85}px)`;
+  nr.innerHTML=v>0?`<span class="ox">+${v}</span> means it has <b>lost ${v}</b> electron${v>1?'s':''} (on paper).`:v<0?`<span class="re">−${-v}</span> means it has <b>gained ${-v}</b> electron${v<-1?'s':''} (on paper).`:'<b>0</b> means even: nothing lost, nothing gained.'};
+ nl.addEventListener('input',upd);upd();
+
+ // elevator
+ const vt=document.getElementById('vticks');let s='';
+ for(let v=-3;v<=3;v++){const y=170-v*40;s+=`<line x1="188" y1="${y}" x2="212" y2="${y}" stroke="var(--ink)" stroke-width="3"/><text x="170" y="${y+8}" text-anchor="end" class="tb" style="font-size:22px;fill:${v>0?'var(--ox)':v<0?'var(--red)':'var(--ink)'}">${v>0?'+'+v:v<0?'−'+(-v):0}</text>`}
+ vt.innerHTML=s;
+ const lift=document.getElementById('lift'),lt=document.getElementById('liftT'),lr=document.getElementById('liftR'),lread=document.getElementById('liftRead');
+ const f=v=>v>0?'+'+v:v<0?'−'+(-v):'0';
+ document.querySelectorAll('#liftBtns button').forEach(b=>b.addEventListener('click',()=>{
+  const [el,a,z]=b.dataset.l.split(',');const A=+a,Z=+z;
+  lift.style.transition='none';lift.style.transform=`translateY(${-A*40}px)`;lt.textContent=el;lr.textContent=f(A);lr.style.fill='';
+  lread.textContent='';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{lift.style.transition='';lift.style.transform=`translateY(${-Z*40}px)`;
+   setTimeout(()=>{const up=Z>A;lr.textContent=`${f(A)} → ${f(Z)}`;lr.style.fill=up?'var(--ox)':'var(--red)';
+    lread.innerHTML=up?`${el} went <b>UP</b> → it lost electrons → <span class="ox">OXIDIZED</span>`:`${el} went <b>DOWN</b> → it gained electrons → <span class="re">REDUCED</span>`},900)}));
+ }));
+
+ // periodic table
+ const info={'1':'<b>Group 1</b> (Na, K…): always <b>+1</b>.','2':'<b>Group 2</b> (Ca, Mg…): always <b>+2</b>.','t':'<b>Transition metals</b> (Fe, Cu, Cr, Zn…) <b>can have more than one</b> oxidation number. Iron can be +2 or +3, so you solve for it with rule f.','13':'<b>Group 13</b> (Al): usually <b>+3</b>.','14':'<b>Group 14</b> (C, Si): can be 2+ or 4+, or vary.','15':'<b>Group 15</b> (N): often −3 (like N³⁻).','16':'<b>Group 16</b> (O, S): usually <b>−2</b>.','17':'<b>Group 17</b> halogens (F, Cl…): usually <b>−1</b>.','18':'<b>Group 18</b> noble gases: <b>0</b>. They don\'t react.'};
+ const ptr=document.getElementById('ptr');
+ document.querySelectorAll('.pt rect').forEach(r=>{r.setAttribute('tabindex','0');r.setAttribute('role','button');
+  const go=()=>{document.querySelectorAll('.pt rect').forEach(x=>x.setAttribute('stroke','none'));r.setAttribute('stroke','var(--ink)');r.setAttribute('stroke-width','4');ptr.innerHTML=info[r.dataset.g]};
+  r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+ // solver
+ const P={
+  'Fe₂O₃ (hematite)':['Find: Fe. We know O = <b>−2</b> (rule b).','There are 3 O atoms: 3 × (−2) = <b>−6</b>.','Neutral compound → total must be <b>0</b> (rule f).','So the 2 Fe atoms together must be <b>+6</b>.','Each Fe = +6 ÷ 2 = <span class="ox" style="font-size:26px">+3</span>'],
+  'CO₂':['Find: C. O = <b>−2</b>.','2 O atoms: 2 × (−2) = <b>−4</b>.','Total must be <b>0</b>.','C = <span class="ox" style="font-size:26px">+4</span>'],
+  'CO':['Find: C. O = <b>−2</b>.','1 O atom: <b>−2</b>.','Total must be <b>0</b>.','C = <span class="ox" style="font-size:26px">+2</span>. (Compare with CO₂: in the blast furnace C goes +2 → +4, so carbon is oxidized!)'],
+  'HCN (slide example)':['Find: C. H = <b>+1</b> (rule d). The slide tells you N = <b>−3</b>.','Known so far: +1 + (−3) = <b>−2</b>.','Total must be <b>0</b>.','C = <span class="ox" style="font-size:26px">+2</span>'],
+  'CaSiO₃ (slag)':['Find: Si. Ca is group 2 → <b>+2</b>. O = <b>−2</b>.','3 O: <b>−6</b>. Plus Ca: +2 − 6 = <b>−4</b>.','Total must be <b>0</b>.','Si = <span class="ox" style="font-size:26px">+4</span>'],
+  '[Fe(OH₂)₆]³⁺ (slide example)':['Find: Fe. This is an ION with charge <b>3+</b>, so the total must be <b>+3</b>, not 0.','Each water (OH₂) is H +1, H +1, O −2 = <b>0</b>. Six waters = <b>0</b>.','Fe + 0 = +3.','Fe = <span class="ox" style="font-size:26px">+3</span>'],
+  'Fe₃O₄ (magnetite)':['Find: Fe. O = <b>−2</b>.','4 O: 4 × (−2) = <b>−8</b>.','Total must be <b>0</b>, so 3 Fe = <b>+8</b>.','Each Fe = +8/3 ≈ <span class="ox" style="font-size:26px">+2.67</span> on average.','Real answer: it\'s a mix. One Fe²⁺ and two Fe³⁺: 2 + 3 + 3 = 8 ✔']
+ };
+ const sel=document.getElementById('solveSel'),out=document.getElementById('solveOut');
+ sel.innerHTML=Object.keys(P).map(k=>`<option>${k}</option>`).join('');
+ let k=0;
+ const render=()=>{const lines=P[sel.value];out.innerHTML=`<div style="font-family:Archivo,sans-serif;font-size:26px;font-weight:800;margin-bottom:6px">${sel.value.split(' ')[0]}</div>`+lines.slice(0,k).map((l,i)=>`<div>${i+1}. ${l}</div>`).join('')+(k<lines.length?`<div class="small">(${lines.length-k} more line${lines.length-k>1?'s':''})</div>`:'')};
+ document.getElementById('solveNext').onclick=()=>{if(k<P[sel.value].length)k++;render()};
+ document.getElementById('solveReset').onclick=()=>{k=0;render()};
+ sel.onchange=()=>{k=0;render()};render();
+}
+
+
+{
+ // test tube
+ const time=document.getElementById('time'),sol=document.getElementById('sol'),zn=document.getElementById('zn'),dots=document.getElementById('cuDots'),tl=document.getElementById('tLab'),tr=document.getElementById('tRead'),sl=document.getElementById('solLab');
+ let seed=3;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const spots=Array.from({length:60},()=>({x:296+rnd()*48,y:115+rnd()*170,r:3+rnd()*5}));
+ const tt=()=>{const v=+time.value;sol.setAttribute('opacity',(0.8-v*0.0075).toFixed(2));
+  const w=40-v*0.12;zn.setAttribute('x',(320-w/2).toFixed(1));zn.setAttribute('width',w.toFixed(1));
+  const n=Math.round(v*0.6);dots.innerHTML=spots.slice(0,n).map(s=>`<circle cx="${s.x.toFixed(0)}" cy="${s.y.toFixed(0)}" r="${s.r.toFixed(1)}" fill="#c46a2f"/>`).join('');
+  tl.textContent=v===0?'start':v<50?'a little later':v<100?'later':'much later';
+  sl.textContent=v>80?'almost clear: Zn²⁺ ions':'blue = Cu²⁺ ions';
+  tr.innerHTML=v===0?'Fresh zinc bar, bright blue solution.':v<50?'<span class="ox">Zinc is dissolving</span> (going into solution as Zn²⁺) and <span class="re">copper is depositing</span> on the bar.':'The blue is fading because the Cu²⁺ ions are being used up. The zinc bar is partly dissolved and coated with copper.'};
+ time.addEventListener('input',tt);tt();
+
+ // balancing
+ let a=1,b=1;const ma=document.getElementById('ma'),mb=document.getElementById('mb'),la=document.getElementById('la'),lb=document.getElementById('lb'),br=document.getElementById('balRead');
+ const bal=()=>{ma.textContent=a;mb.textContent=b;la.textContent=3*a;lb.textContent=2*b;
+  br.innerHTML=3*a===2*b?`<span class="re">✔ Balanced! ${3*a} lost = ${2*b} gained.</span> Add them up: <b>${a===1?'':a}Al + ${b===1?'':b}Cu²⁺ → ${a===1?'':a}Al³⁺ + ${b===1?'':b}Cu</b>`:`${3*a} lost ≠ ${2*b} gained. Keep adjusting until they match. (Hint: find a number that both 3 and 2 go into.)`};
+ document.getElementById('maP').onclick=()=>{if(a<6)a++;bal()};document.getElementById('maM').onclick=()=>{if(a>1)a--;bal()};
+ document.getElementById('mbP').onclick=()=>{if(b<6)b++;bal()};document.getElementById('mbM').onclick=()=>{if(b>1)b--;bal()};bal();
+
+ // battery
+ const conn=document.getElementById('conn'),bt=document.getElementById('btime'),wE=document.getElementById('wireE'),eLab=document.getElementById('eLab'),needle=document.getElementById('needle'),znB=document.getElementById('znBar'),cuB=document.getElementById('cuBar'),cuS=document.getElementById('cuSol'),bR=document.getElementById('bRead');
+ let on=false;
+ const bu=()=>{const v=on?+bt.value:0;
+  wE.setAttribute('opacity',on?1:0);eLab.setAttribute('opacity',on?1:0);needle.style.transform=on?'rotate(35deg)':'rotate(-50deg)';
+  const zw=30-v*0.2;znB.setAttribute('x',(120-zw/2).toFixed(1));znB.setAttribute('width',zw.toFixed(1));
+  const cw=30+v*0.25;cuB.setAttribute('x',(520-cw/2).toFixed(1));cuB.setAttribute('width',cw.toFixed(1));
+  cuS.setAttribute('opacity',(0.7-v*0.006).toFixed(2));
+  bR.innerHTML=!on?'Not connected: no electrons flow yet.':v<10?'Electrons flow from <span class="ox">zinc (anode)</span> through the wire to <span class="re">copper (cathode)</span>. The meter shows a voltage. Now drag the time slider.':`Over time the <span class="ox">zinc electrode erodes</span> (Zn → Zn²⁺ + 2e⁻) and <span class="re">copper is deposited</span> on the cathode (Cu²⁺ + 2e⁻ → Cu). The right beaker loses its blue.`};
+ conn.onclick=()=>{on=!on;conn.setAttribute('aria-pressed',on);conn.textContent=on?'🔌 Disconnect':'🔌 Connect the wire';bu()};
+ bt.addEventListener('input',bu);bu();
+
+ // matching
+ const defs=[['ox','where oxidation happens'],['red','where reduction happens'],['ions','lets ions move'],['flow','anode → cathode'],['det','metal deterioration']];
+ const shuffled=[defs[3],defs[1],defs[4],defs[0],defs[2]];
+ document.querySelectorAll('#match select').forEach(s=>s.insertAdjacentHTML('beforeend',shuffled.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')));
+ document.getElementById('mcheck').onclick=()=>{let ok=0;document.querySelectorAll('#match select').forEach(s=>{const good=s.value===s.dataset.a;if(good)ok++;s.style.borderColor=good?'var(--red)':'var(--ox)'});
+  document.getElementById('mRead').innerHTML=ok===5?'<span class="re">All 5 correct! 🎉</span>':`${ok} of 5 correct. The red boxes need another look.`};
+}
+
+
+{
+ // ore lattice
+ const fe=document.getElementById('feAtoms'),ox=document.getElementById('oAtoms');
+ let f='';for(let r=0;r<2;r++)for(let c=0;c<4;c++)f+=`<circle cx="${90+c*95}" cy="${110+r*95}" r="26" fill="#6f7b85"/>`;
+ fe.innerHTML=f;
+ const op=[];for(let r=0;r<2;r++)for(let c=0;c<3;c++)op.push([137+c*95,110+r*95]);for(let c=0;c<4;c++)op.push([90+c*95,157]);op.push([137,62],[327,62]);
+ ox.innerHTML=op.map(([x,y],i)=>`<circle class="mv" cx="${x}" cy="${y}" r="17" fill="#d64545" style="transition-delay:${i*40}ms"/>`).join('');
+ const ol=document.getElementById('oreLab'),on=document.getElementById('oreNote');
+ document.getElementById('reduceBtn').onclick=()=>{ox.querySelectorAll('circle').forEach((c,i)=>{c.style.transform=`translate(${300-(+c.getAttribute('cx'))*0.2}px,-260px)`;c.style.opacity=0});
+  fe.querySelectorAll('circle').forEach(c=>c.setAttribute('fill','#9aa4ab'));setTimeout(()=>{ol.textContent='iron metal: Fe is 0';ol.style.fill='var(--red)';on.setAttribute('opacity',1)},900)};
+ document.getElementById('reduceReset').onclick=()=>{ox.querySelectorAll('circle').forEach(c=>{c.style.transform='';c.style.opacity=1});fe.querySelectorAll('circle').forEach(c=>c.setAttribute('fill','#6f7b85'));ol.textContent='iron ore: Fe is +3 (bonded to O)';ol.style.fill='';on.setAttribute('opacity',0)};
+
+ // magnet
+ let mag=false;const mg=document.getElementById('magnet'),mr=document.getElementById('magRock'),cl=document.getElementById('clink'),mb=document.getElementById('magBtn');
+ mb.onclick=()=>{mag=!mag;mg.style.transform=mag?'translateX(-40px)':'translateX(120px)';mr.style.transform=mag?'translateX(45px) rotate(4deg)':'';cl.setAttribute('opacity',mag?1:0);mb.textContent=mag?'🧲 Take the magnet away':'🧲 Bring the magnet'};
+
+ // tiles
+ const to=document.getElementById('tileOut');
+ const T=(cls,n,l)=>`<span class="tile ${cls}">${n}<small>${l}</small></span>`;
+ document.getElementById('showHem').onclick=()=>{to.innerHTML=`<div class="tiles">${T('fe','+3','Fe')}${T('fe','+3','Fe')} <b>= +6</b></div><div class="tiles">${T('o','−2','O')}${T('o','−2','O')}${T('o','−2','O')} <b>= −6</b></div><p class="big" style="margin:8px 0 0">+6 and −6 cancel to 0 ✔ so each Fe in hematite is <span class="ox">+3</span> (called "ferric").</p>`};
+ document.getElementById('showMag').onclick=()=>{to.innerHTML=`<div class="tiles">${T('fe','+2','Fe²⁺')}${T('fe','+3','Fe³⁺')}${T('fe','+3','Fe³⁺')} <b>= +8</b></div><div class="tiles">${T('o','−2','O')}${T('o','−2','O')}${T('o','−2','O')}${T('o','−2','O')} <b>= −8</b></div><p class="big" style="margin:8px 0 0">Magnetite is a <b>mix</b>: one Fe²⁺ and two Fe³⁺. That's why the slide says it contains both, and why it's "more chemically complex" than hematite. The average is +8/3 ≈ +2.67.</p>`};
+
+ // furnace walk
+ const fw=document.getElementById('furnaceWalk');
+ const map=[[0],[1],[2],[3],[4],[5],[6]];
+ fw.addEventListener('walk',e=>{for(let i=0;i<7;i++)document.getElementById('z'+i).classList.toggle('on',map[e.detail].includes(i))});
+ fw.walkTo(0);
+
+ // steal oxygen
+ const so=document.getElementById('stealO'),st=document.getElementById('stealT');
+ document.getElementById('stealBtn').onclick=()=>{so.style.transform='translate(190px,0)';setTimeout(()=>{st.innerHTML='carbon took it! Fe is <tspan fill="var(--red)">reduced</tspan>, C is <tspan fill="var(--ox)">oxidized</tspan>'},1100)};
+ document.getElementById('stealReset').onclick=()=>{so.style.transform='';st.textContent='iron is holding the oxygen…'};
+
+ // cement bars
+ const cb=[['CaO','60–67%',63.5,1],['SiO₂','17–25%',21,1],['Al₂O₃','3–8%',5.5,0],['Fe₂O₃','0.5–6%',3.2,0],['SO₃','1–3%',2,0],['MgO','0.1–4%',2,0],['Na₂O+K₂O','0.2–1.3%',0.8,0]];
+ document.getElementById('cementBars').innerHTML=cb.map(([n,r,v,h])=>`<div class="barrow${h?' hi':''}"><b>${n}</b><div><div class="b" style="width:${v/63.5*100}%"></div></div><span>${r}</span></div>`).join('');
+
+ // loop
+ const lt=['<b>Recover:</b> steel from old buildings, cars, and bridges is collected and sorted.','<b>Remanufacture:</b> an electric arc furnace melts the scrap steel.','<b>Reuse:</b> it becomes new steel for stronger, greener construction like frames, rebar, roofing, and bridges.'];
+ document.querySelectorAll('.loopn').forEach(g=>{const go=()=>{document.getElementById('loopRead').innerHTML=lt[g.dataset.n]};g.style.cursor='pointer';g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+}
+
+
+{
+ // equation tiles
+ const rr=document.getElementById('rustRead');let seen=0;
+ document.querySelectorAll('.eqtile button').forEach(b=>b.addEventListener('click',()=>{const n=b.nextElementSibling;if(!n.textContent){seen++}n.textContent=b.dataset.n;
+  if(seen>=3)rr.innerHTML='Fe: 0 → +3 (went <b>up</b>) = <span class="ox">oxidized</span>. O: 0 → −2 (went <b>down</b>) = <span class="re">reduced</span>.'}));
+
+ // rust lab
+ const W=document.getElementById('tW'),O=document.getElementById('tO'),S=document.getElementById('tS'),tp=document.getElementById('temp'),tv=document.getElementById('tempV'),m=document.getElementById('rustM'),lr=document.getElementById('labRead'),nr=document.getElementById('nailRust'),lt=document.getElementById('labT');
+ let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const spots=Array.from({length:40},()=>({x:80+rnd()*480,y:102+rnd()*26,r:5+rnd()*9}));
+ const lab=()=>{const w=W.getAttribute('aria-pressed')==='true',o=O.getAttribute('aria-pressed')==='true',s=S.getAttribute('aria-pressed')==='true',t=+tp.value;tv.textContent=t;
+  let rate=(w&&o)?1:0.04;if(w&&o&&s)rate*=2.4;rate*=0.5+t/40*1.5;const pct=Math.min(100,rate*30);
+  m.style.width=pct+'%';nr.innerHTML=spots.slice(0,Math.round(pct/100*40)).map(p=>`<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${p.r.toFixed(1)}" fill="var(--rust)" opacity=".85"/>`).join('');
+  lt.textContent=pct<5?'almost no rust':pct<35?'slow rusting':pct<70?'rusting':'rusting fast!';
+  lr.innerHTML=!w?'No water → ions can\'t move → <b>almost no rust</b>.':!o?'No oxygen → nothing to take the electrons → <b>almost no rust</b>. (Like iron in water in a perfectly airtight container.)':
+   (s?'Salt (chloride ions) is a great electrolyte and breaks through oxide layers → <span class="ox">much faster</span>. ':'Water + oxygen → rusting happens. ')+(t>28?'Heat speeds it up even more.':t<8?'Cold slows it down a bit.':'')};
+ [W,O,S].forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');lab()}));tp.addEventListener('input',lab);lab();
+
+ // drop walkthrough
+ const dw=document.getElementById('dropWalk');
+ dw.addEventListener('walk',e=>{const k=e.detail;['h1','h2','h3','h4'].forEach((id,i)=>document.getElementById(id).style.opacity=(k>=i+1)?1:0)});
+ dw.walkTo(0);
+
+ // flaking
+ let yr=0;const plate=document.getElementById('plate'),rl=document.getElementById('rustLayer'),fl=document.getElementById('flakes'),yt=document.getElementById('yearT'),yrd=document.getElementById('yearRead'),yb=document.getElementById('yearBtn');
+ const top=()=>120+yr*16;
+ yb.onclick=()=>{if(yr>=7)return;yb.disabled=true;
+  rl.setAttribute('y',top()-20);rl.style.transition='opacity .6s';rl.setAttribute('opacity',1);yrd.innerHTML='A layer of rust forms on top…';
+  setTimeout(()=>{rl.setAttribute('opacity',0);const y=top()-20;let g='';for(let i=0;i<8;i++){g+=`<g><path d="M${80+i*60} ${y} h${50+(i%3)*4} l-6 20 h-${40+(i%2)*6} z" fill="var(--rust)"/></g>`}fl.innerHTML=g;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>fl.querySelectorAll('g').forEach((p,i)=>{p.style.transform=`translate(${(i-4)*6}px,${190-yr*10}px) rotate(${(i%2?1:-1)*20}deg)`;p.style.opacity=0})));
+   yr++;plate.setAttribute('y',top());plate.setAttribute('height',260-top());yt.textContent='Year '+yr;
+   yrd.innerHTML=yr<7?`…then it <span class="ox">buckles and flakes off</span>, exposing fresh steel underneath. The plate is now thinner.`:'The plate is almost gone. Rust never stopped it.';
+   setTimeout(()=>{yb.disabled=yr>=7},900)},1100)};
+ document.getElementById('yearReset').onclick=()=>{yr=0;plate.setAttribute('y',120);plate.setAttribute('height',140);fl.innerHTML='';rl.setAttribute('opacity',0);yt.textContent='Year 0';yrd.textContent='Brand-new steel plate.';yb.disabled=false};
+
+ // rebar
+ const rb=document.getElementById('rb'),rbR=document.getElementById('rbRust'),rbS=document.getElementById('rbSteel'),ck=document.getElementById('cracks'),stn=document.getElementById('stain'),ch=document.getElementById('chunk'),rbT=document.getElementById('rbT'),rbRd=document.getElementById('rbRead');
+ const stages=[[45,45,0,0,'Before corrosion','Healthy steel bar inside concrete.'],[62,40,0,0,'Build-up of corrosion products','Rust forms around the bar. Rust takes up <b>more space</b> than steel, so it pushes outward.'],[74,36,1,0,'Further corrosion: surface cracks, stains','The pressure <b>cracks</b> the concrete, and rusty water <b>stains</b> the surface.'],[82,32,1,1,'Eventual spalling: corroded bar exposed','Chunks of concrete <b>break off (spalling)</b>, the bar is exposed, and it rusts even faster. The structure gets weaker.']];
+ const rbu=()=>{const [ro,si,c,sp,t,d]=stages[+rb.value];rbR.setAttribute('r',ro);rbS.setAttribute('r',si);ck.setAttribute('opacity',c);stn.setAttribute('opacity',c?0.8:0);ch.style.transform=sp?'translate(-60px,-120px) rotate(-25deg)':'';ch.style.opacity=sp?0:1;rbT.textContent=t;rbRd.innerHTML=d};
+ rb.addEventListener('input',rbu);rbu();
+}
+
+
+{
+ // scratch
+ const nO=document.getElementById('notchO'),nS=document.getElementById('notchS'),hf=document.getElementById('healFilm'),oR=document.getElementById('ordRust'),oS=document.getElementById('ordSpots'),t1=document.getElementById('scrT1'),t2=document.getElementById('scrT2'),sr=document.getElementById('scrRead');
+ let tm=[];
+ document.getElementById('scratch').onclick=()=>{tm.forEach(clearTimeout);nO.setAttribute('opacity',1);nS.setAttribute('opacity',1);hf.setAttribute('opacity',0);oR.setAttribute('opacity',0);oS.setAttribute('opacity',0);t1.textContent='scratched!';t2.textContent='scratched!';sr.textContent='Both are scratched, and bare metal is exposed to oxygen and water…';
+  tm.push(setTimeout(()=>{hf.setAttribute('opacity',1);t2.textContent='film grew back ✔';t2.style.fill='#2fae6a'},1500));
+  tm.push(setTimeout(()=>{oR.setAttribute('opacity',1);t1.textContent='rusting in the scratch ✘';t1.style.fill='var(--ox)'},1800));
+  tm.push(setTimeout(()=>{oS.setAttribute('opacity',1);sr.innerHTML='Stainless: Cr reacts with oxygen and the <b>Cr₂O₃ film self-repairs</b>. Ordinary steel: rust starts in the scratch and <b>spreads</b>.'},2800))};
+ document.getElementById('scratchReset').onclick=()=>{tm.forEach(clearTimeout);[nO,nS,hf,oR,oS].forEach(x=>x.setAttribute('opacity',0));t1.textContent='';t2.textContent='';t1.style.fill='';t2.style.fill='';sr.textContent=''};
+
+ // chloride
+ const cl=document.getElementById('clIons'),sw=document.getElementById('saltWater'),fg=document.getElementById('filmGap'),pit=document.getElementById('pit'),pt=document.getElementById('pitT');
+ const xs=[230,280,320,360,410];
+ const drawCl=()=>{cl.innerHTML=xs.map(x=>`<g class="clion"><circle cx="${x}" cy="60" r="17" fill="#3a9a4a"/><text x="${x}" y="66" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">Cl⁻</text></g>`).join('')};
+ drawCl();cl.setAttribute('opacity',0);
+ document.getElementById('splash').onclick=()=>{drawCl();cl.setAttribute('opacity',1);sw.style.transition='opacity .6s';sw.setAttribute('opacity',.35);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cl.querySelectorAll('g').forEach((g,i)=>{g.style.transform=`translate(${(320-xs[i])*0.3}px,52px)`})));
+  setTimeout(()=>{fg.setAttribute('opacity',1);pit.setAttribute('d','M285 140 Q320 225 355 140 Z');pt.setAttribute('opacity',1);cl.setAttribute('opacity',.3)},1200)};
+ document.getElementById('splashReset').onclick=()=>{cl.setAttribute('opacity',0);sw.setAttribute('opacity',0);fg.setAttribute('opacity',0);pit.setAttribute('d','M290 140 Q320 140 350 140 Z');pt.setAttribute('opacity',0)};
+
+ // activity series
+ const series=[["K","Potassium",1],["Na","Sodium",1],["Ca","Calcium",1],["Mg","Magnesium",1],["Al","Aluminum",1],["C","Carbon (non-metal)",0],["Zn","Zinc",1],["Fe","Iron / steel",1],["Sn","Tin",1],["Pb","Lead",1],["H","Hydrogen (reference)",0],["Cu","Copper",1],["Ag","Silver",1],["Au","Gold",1],["Pt","Platinum",1]];
+ const lad=document.getElementById('ladder'),n=series.length;
+ lad.innerHTML=`<div class="small"><b>⬆ Most reactive:</b> corrodes easily (anodic)</div>`+series.map(([s,nm,m],i)=>`<div class="rung${m?'':' nm'}" id="r-${s}"><b>${s}</b><span>${nm}</span><div class="bar" style="width:${Math.round(100-(i/(n-1))*85)}%"></div></div>`).join('')+`<div class="small"><b>⬇ Least reactive:</b> noble (cathodic)</div>`;
+ const metals=series.filter(x=>x[2]),m1=document.getElementById('m1'),m2=document.getElementById('m2'),v=document.getElementById('verdict');
+ const opt=metals.map(([s,nm])=>`<option value="${s}">${nm} (${s})</option>`).join('');m1.innerHTML=opt;m2.innerHTML=opt;m1.value='Zn';m2.value='Fe';
+ const judge=()=>{lad.querySelectorAll('.rung').forEach(r=>r.classList.remove('pick','loser','winner'));const a=m1.value,b=m2.value;
+  if(a===b){v.textContent='Pick two different metals.';return}
+  const ia=series.findIndex(x=>x[0]===a),ib=series.findIndex(x=>x[0]===b);const [hi,lo]=ia<ib?[series[ia],series[ib]]:[series[ib],series[ia]];
+  document.getElementById('r-'+hi[0]).classList.add('pick','loser');document.getElementById('r-'+lo[0]).classList.add('pick','winner');
+  v.innerHTML=`<span class="ox">${hi[1]} corrodes</span> (it's higher, so it's the anode). <span class="re">${lo[1]} is protected</span> (the cathode).`};
+ m1.onchange=judge;m2.onchange=judge;judge();
+
+ // sacrificial anode
+ const saOn=document.getElementById('saOn'),saY=document.getElementById('saYears'),zb=document.getElementById('zincBlk'),pr=document.getElementById('pipeRust'),saE=document.getElementById('saE'),saW=document.getElementById('saWire'),zl=document.getElementById('zincLab'),yy=document.getElementById('saYear'),sR=document.getElementById('saRead');
+ let seed=5;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const pspots=Array.from({length:40},()=>({x:70+rnd()*320,y:135+rnd()*50,r:5+rnd()*9}));
+ const sa=()=>{const on=saOn.getAttribute('aria-pressed')==='true',y=+saY.value;yy.textContent='Year '+y;
+  saW.setAttribute('opacity',on?1:0);zb.setAttribute('opacity',on?1:0);zl.setAttribute('opacity',on?1:0);saE.setAttribute('opacity',on&&y<20?1:0);
+  const h=on?Math.max(8,100-y*4.6):100;zb.setAttribute('height',h.toFixed(0));zb.setAttribute('y',(310-h).toFixed(0));zb.setAttribute('width',on?Math.max(20,70-y*2.2).toFixed(0):70);zb.setAttribute('x',on?(520-Math.max(20,70-y*2.2)/2).toFixed(0):485);
+  const rust=on?0:Math.round(y*2);pr.innerHTML=pspots.slice(0,rust).map(p=>`<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${p.r.toFixed(1)}" fill="var(--rust)"/>`).join('');
+  sR.innerHTML=on?(y===0?'Electrons flow from the zinc to the steel. Drag the years slider.':y<20?`The <span class="ox">zinc is being used up</span> (Zn → Zn²⁺ + 2e⁻) while the <span class="re">steel pipe stays clean</span>.`:'The zinc is nearly gone. Time to replace the anode!'):(y===0?'No zinc. Drag the years slider.':`Without the zinc, the <span class="ox">pipe itself corrodes</span>.`);
+  saOn.textContent=on?'Zinc anode attached ✔':'No zinc anode ✘'};
+ saOn.onclick=()=>{saOn.setAttribute('aria-pressed',saOn.getAttribute('aria-pressed')!=='true');sa()};saY.addEventListener('input',sa);sa();
+
+ // impressed current
+ const icOn=document.getElementById('icOn'),icY=document.getElementById('icYears'),icR=document.getElementById('icRust'),icE=document.getElementById('icE'),icL=document.getElementById('icLight'),icRd=document.getElementById('icRead');
+ const ispots=Array.from({length:40},()=>({x:70+rnd()*320,y:155+rnd()*50,r:5+rnd()*9}));
+ const ic=()=>{const on=icOn.getAttribute('aria-pressed')==='true',y=+icY.value;icE.setAttribute('opacity',on?1:0);icL.setAttribute('fill',on?'#5fe07a':'#555');
+  icR.innerHTML=on?'':ispots.slice(0,y*2).map(p=>`<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${p.r.toFixed(1)}" fill="var(--rust)"/>`).join('');
+  icOn.textContent=on?'⚡ Power ON':'⚡ Power OFF';
+  icRd.innerHTML=on?'Power on: electrons come from the power supply, so <span class="re">Fe is not oxidized</span>. The pipe stays clean.':`Power off: the corrosive chemicals take electrons <span class="ox">from the iron</span>. After ${y} years, the pipe is rusting.`};
+ icOn.onclick=()=>{icOn.setAttribute('aria-pressed',icOn.getAttribute('aria-pressed')!=='true');ic()};icY.addEventListener('input',ic);ic();
+
+ // coatings
+ document.getElementById('hit').onclick=()=>{const c=document.getElementById('crk'),r=document.getElementById('crkRust'),d=document.getElementById('crkDrop');c.setAttribute('opacity',1);d.setAttribute('opacity',1);d.style.transition='transform 1s';d.style.transform='translateY(45px)';setTimeout(()=>{r.setAttribute('r',14);document.getElementById('hitT').innerHTML='<span class="ox">Cracked!</span> Water got in and the steel underneath is rusting. Once it cracks, <b>protection is lost</b>.'},1000)};
+ document.getElementById('scrBtn').onclick=()=>{document.getElementById('scr').setAttribute('opacity',1);setTimeout(()=>{document.getElementById('scrRust').setAttribute('r',12);document.getElementById('scrT').innerHTML='<span class="ox">Scratched!</span> Scratches or tears mean lost protection. Paint is also <b>not good for buried materials</b>.'},700)};
+ let bent=false;document.getElementById('bendBtn').onclick=()=>{bent=!bent;document.getElementById('poly').style.transform=bent?'rotate(-8deg) skewX(-10deg)':'';document.getElementById('bendT').innerHTML=bent?'<span class="re">Still sealed ✔</span> Polymer films flex instead of cracking.':'Thicker and more flexible than paint.'};
+}
+
+</script>
+
+</body>
+</html>

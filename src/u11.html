@@ -1,0 +1,207 @@
+@title: Polymers
+@part: C
+@intro: PVC pipes, insulation, sealants, roofing membranes: hundreds of parts in a typical building are polymers. This topic covers how small molecules link into long chains, the 4 polymer types, and how crosslinking (or the lack of it) brought down a tunnel ceiling in Boston.
+@goals: Monomer → polymer|Addition vs. condensation|Thermoplastic, thermoset, elastomer, fiber|Crosslinking|PVC vs. steel pipes|The Big Dig case study
+@done: You can explain how polymers form, compare the 4 types, predict what crosslinking does, and explain what went wrong in the Big Dig.
+<style>
+.bead{transition:transform .4s}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.timeline{border-left:4px solid var(--ox);padding-left:16px;margin:10px 0}
+.timeline div{margin-bottom:10px}
+</style>
+
+<section class="step">
+ <h2>Why construction managers care</h2>
+ <div class="grid">
+  <div class="card">🚰 <b>PVC pipes</b></div><div class="card">🧊 <b>Insulation</b></div><div class="card">🧴 <b>Sealants &amp; adhesives</b></div><div class="card">🏠 <b>Roofing membranes</b></div><div class="card">🧩 <b>Composites</b></div><div class="card">🪟 Flooring, coatings, windows</div>
+ </div>
+ <p style="margin-top:12px"><b>How many polymer products are in a typical building?</b> Hundreds of components may contain polymers, from pipes and insulation to flooring, coatings, windows, adhesives, and roofing.</p>
+</section>
+
+<section class="step">
+ <h2>Monomer → polymer</h2>
+ <p>A <b>monomer</b> is a small molecule that can bond to others in a chain. A <b>polymer</b> ("many parts") is a long chain of repeating monomers. <b>Polymerization</b> is the process of linking them. Build one:</p>
+ <div class="pic"><svg id="chain" viewBox="0 0 640 160" role="img" aria-label="A polymer chain built from repeating monomer beads."></svg></div>
+ <div class="row"><button type="button" class="primary" id="addMono">+ Add a monomer</button><button type="button" id="add10">+10</button><button type="button" id="chainReset">Reset</button></div>
+ <p class="readout" id="chainRead" aria-live="polite"></p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <div class="card"><b>🌿 Natural polymers</b><br>DNA, cellulose (wood!), wool, proteins</div>
+  <div class="card"><b>🏭 Synthetic polymers</b><br>Polyethylene is the world's most used plastic (bags, bottles, HDPE fuel tanks). Also polyester, PVC, nylon.</div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Two ways to polymerize</h2>
+ <div class="tabs">
+  <div class="tablist"><button type="button" data-tab="add">1. Addition</button><button type="button" data-tab="con">2. Condensation</button></div>
+  <div data-panel="add">
+   <div class="walk" id="addWalk">
+    <div class="pic"><svg id="addSvg" viewBox="0 0 640 190" role="img" aria-label="A free radical opens carbon-carbon double bonds to grow a chain."></svg></div>
+    <div class="wtext" aria-live="polite"></div>
+    <div class="wctl"><button type="button" class="wprev">← Back</button><button type="button" class="primary wnext">Next →</button><span class="wcount"></span></div>
+    <div class="walk-step"><b>Start:</b> monomers with a <b>C=C double bond</b> (like ethylene, CH₂=CH₂).</div>
+    <div class="walk-step"><b>Initiation:</b> a <b>free radical</b> (a molecule with an <b>unpaired electron</b>, shown as •) shows up.</div>
+    <div class="walk-step"><b>Growth:</b> the radical <b>attacks the double bond</b>, opens it, and joins on, which makes a <b>new radical</b> at the end of the chain. This repeats again and again.</div>
+    <div class="walk-step"><b>Termination:</b> the reaction stops when <b>2 radicals meet</b> and form a bond. Note: monomers are simply <b>added</b>, and nothing is left over.</div>
+   </div>
+  </div>
+  <div data-panel="con">
+   <div class="walk" id="conWalk">
+    <div class="pic"><svg id="conSvg" viewBox="0 0 640 190" role="img" aria-label="Two monomers join and release a water molecule."></svg></div>
+    <div class="wtext" aria-live="polite"></div>
+    <div class="wctl"><button type="button" class="wprev">← Back</button><button type="button" class="primary wnext">Next →</button><span class="wcount"></span></div>
+    <div class="walk-step"><b>Start:</b> two different monomers, each with reactive groups on the ends. The slide's example: <b>hexanedioic acid</b> (–COOH ends) and <b>ethane diol</b> (–OH ends).</div>
+    <div class="walk-step"><b>Link:</b> an –OH from the acid and an H from the alcohol come off together…</div>
+    <div class="walk-step">…as a <b>small molecule, water (H₂O)</b>. The two monomers are now joined by an <b>ester link</b>. This makes <b>polyester</b>!</div>
+    <div class="walk-step">Key difference: condensation polymerization <b>releases a small molecule (usually water)</b> at every link. Proteins form this way too, from amino acids.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>The 4 types of polymers</h2>
+ <p>Try heating and stretching each one:</p>
+ <div class="pic"><svg id="ptype" viewBox="0 0 640 240" role="img" aria-label="Polymer chains with or without crosslinks."></svg></div>
+ <div class="row" id="typeBtns"><button type="button" data-t="tp">Thermoplastic</button><button type="button" data-t="ts">Thermoset</button><button type="button" data-t="el">Elastomer</button><button type="button" data-t="fi">Fiber</button></div>
+ <div class="row"><button type="button" class="ox" id="heat">🔥 Heat it</button><button type="button" class="re" id="stretch">↔️ Stretch it</button><button type="button" id="cool">Reset</button></div>
+ <p class="readout" id="typeRead" aria-live="polite"></p>
+ <table class="stack">
+  <thead><tr><th>Type</th><th>Structure</th><th>Behavior</th></tr></thead>
+  <tbody>
+   <tr><td><b>Thermoplastic</b></td><td><b>no cross-links</b>; weak forces between chains</td><td><b>softens when heated</b>, so it can be reshaped (reversible)</td></tr>
+   <tr><td><b>Thermoset</b></td><td><b>strong covalent cross-links</b> between chains</td><td><b>stays hard when heated</b>, heat resistant (irreversible)</td></tr>
+   <tr><td><b>Elastomer</b></td><td>cross-linked network; viscoelastic</td><td>deforms with low stress and <b>returns to its shape</b></td></tr>
+   <tr><td><b>Fiber</b></td><td><b>strong intermolecular forces</b> between chains (hydrogen bonds or dipole–dipole)</td><td>chains line up in order (e.g., nylon 6,6), strong strands</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="step">
+ <h2>Which polymer goes where?</h2>
+ <div class="tabs">
+  <div class="tablist"><button type="button" data-tab="tp">Thermoplastics</button><button type="button" data-tab="ts">Thermosets</button><button type="button" data-tab="el">Elastomers</button></div>
+  <div data-panel="tp"><p>Pipes, ropes, belts, insulators, adhesives.</p><p>Examples: <b>ABS</b>, <b>polyethylene (PE)</b>, <b>PVC</b>, acrylics (PMMA), <b>polypropylene (PP)</b>, polycarbonate (PC), nylon (PA), Teflon, <b>polystyrene (PS)</b>.</p></div>
+  <div data-panel="ts"><p>Adhesives and sealants, thermal insulation, roofing and flooring, piping, <b>bridge structures</b>, cementing, repair of civil structures, construction equipment panels.</p></div>
+  <div data-panel="el"><p><b>Sealants and adhesives</b> (viscoelastic, so they flex and grip small features), <b>flashing</b> (fills and seals gaps, tear-resistant, flexible in the cold), insulation, <b>roofing sheets</b> (weatherable, heat-weldable), window profiles, and hoses.</p></div>
+ </div>
+ <div class="sort" data-hint="Melts and reshapes = thermoplastic. Stays rigid when hot = thermoset. Stretchy = elastomer.">
+  <div class="item" data-k="tp" data-why="PVC softens when heated, so it's a thermoplastic."><span class="q">PVC drain pipe</span><button type="button" data-pick="tp">Thermoplastic</button><button type="button" data-pick="ts">Thermoset</button><button type="button" data-pick="el">Elastomer</button></div>
+  <div class="item" data-k="el" data-why="It needs to stretch and spring back."><span class="q">Window gasket / flashing</span><button type="button" data-pick="tp">Thermoplastic</button><button type="button" data-pick="ts">Thermoset</button><button type="button" data-pick="el">Elastomer</button></div>
+  <div class="item" data-k="ts" data-why="Epoxy cures into a crosslinked network that stays hard."><span class="q">Epoxy anchor adhesive</span><button type="button" data-pick="tp">Thermoplastic</button><button type="button" data-pick="ts">Thermoset</button><button type="button" data-pick="el">Elastomer</button></div>
+  <div class="item" data-k="tp" data-why="Polystyrene foam board is a thermoplastic."><span class="q">Polystyrene insulation board</span><button type="button" data-pick="tp">Thermoplastic</button><button type="button" data-pick="ts">Thermoset</button><button type="button" data-pick="el">Elastomer</button></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Crosslinking: tying the chains together</h2>
+ <p><b>Crosslinking</b> forms chemical bonds <i>between</i> polymer chains, making a 3D network. Drag the slider to add more crosslinks:</p>
+ <div class="pic"><svg id="xl" viewBox="0 0 640 220" role="img" aria-label="Polymer chains with an adjustable number of crosslinks."></svg></div>
+ <input type="range" id="xlr" min="0" max="10" value="3" aria-label="Amount of crosslinking">
+ <div id="xlBars"></div>
+ <h3>3 ways to crosslink</h3>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <div class="card"><b>🧪 Chemical</b>: a crosslinking agent forms covalent bonds between chains. Common agents: <b>peroxides, amines, sulfur</b>. (Sulfur + heat on polyisoprene rubber = vulcanization.)</div>
+  <div class="card"><b>☢️ Radiation</b>: gamma rays or electron beams make free radicals, which bond the chains. Used for thermosets like <b>crosslinked polyethylene</b>.</div>
+  <div class="card"><b>🔥 Physical</b>: heat, pressure, or solvent evaporation. Example: heating a thermoplastic elastomer above its melting point, then cooling it fast.</div>
+ </div>
+ <div class="check" data-a="1" data-why="Covalent crosslinks are much stronger than ionic or hydrogen-bond crosslinks.">
+  <p>The slide asks: which is stronger, ionic crosslinking or covalent crosslinking?</p>
+  <div class="opts"><button>Ionic</button><button>Covalent</button><button>They're the same</button></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>PVC vs. steel pipes</h2>
+ <div class="cmp">
+  <div class="card"><h3>🚰 PVC pipes</h3><p class="re" style="margin:.2em 0">✔ doesn't rust · lightweight · easy to cut and install · lower material cost</p><p class="ox" style="margin:0">✘ lower strength than steel · can soften at high temperatures · may degrade in UV light</p></div>
+  <div class="card"><h3>🔩 Steel pipes</h3><p class="re" style="margin:.2em 0">✔ strong and durable · handles high-pressure systems</p><p class="ox" style="margin:0">✘ can corrode · heavier · higher installation cost</p></div>
+ </div>
+ <p style="margin-top:10px">That's why PVC replaced metal for most drainage and plumbing, while steel stays for high-pressure work.</p>
+</section>
+
+<section class="step">
+ <h2>Case study: the Big Dig ceiling collapse (Boston)</h2>
+ <div class="pic"><svg id="dig" viewBox="0 0 640 260" role="img" aria-label="Tunnel ceiling panels hung from anchors epoxied into the roof slab; the anchors creep and the panel falls."></svg></div>
+ <input type="range" id="creep" min="0" max="10" value="0" aria-label="Years of sustained load">
+ <p class="readout" id="digRead" aria-live="polite"></p>
+ <div class="timeline">
+  <div><b>The setup:</b> heavy concrete ceiling panels hung from bolts anchored into the tunnel's roof slab with <b>epoxy adhesive</b>.</div>
+  <div><b>The cause:</b> the <b>wrong epoxy</b> was chosen. Nobody considered <b>creep</b>, the slow stretching that happens over time under sustained stress and heat.</div>
+  <div><b>The failure:</b> after enough creep, a group of anchors let go, setting off a chain reaction. <b>26 tons (24,000 kg)</b> of concrete fell onto the road, killing one person.</div>
+  <div><b>The lesson:</b> the accident was due in part to "a lack of knowledge and understanding of the chemistry and technology of polymers." An epoxy's ability to hold heavy, sustained loads depends on its <b>crosslinking</b>. <span class="re">More crosslinking = withstands stress better and creeps less.</span></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Polymers and sustainability</h2>
+ <div class="grid">
+  <div class="card">🛢 Many polymers are made from <b>fossil fuels</b></div><div class="card">♻️ Some polymers <b>can be recycled</b></div><div class="card">🌱 <b>Biopolymers</b> are an emerging area</div><div class="card">🗑 Construction and demolition waste contains <b>lots of plastic</b></div>
+ </div>
+ <p style="margin-top:12px"><b>The takeaway:</b> polymers bring major performance benefits to buildings, but managing their environmental impact is essential for sustainable construction.</p>
+ <p>Discussion question from the slides: <i>Should the construction industry reduce its dependence on plastics?</i></p>
+</section>
+
+<script>
+{
+ // chain builder
+ let n=1;const ch=document.getElementById('chain');
+ const cd=()=>{const shown=Math.min(n,18);let s='';for(let i=0;i<shown;i++){const x=30+i*34,y=80+Math.sin(i*0.8)*20;if(i)s+=`<path d="M${x-34} ${80+Math.sin((i-1)*0.8)*20} L${x} ${y}" stroke="var(--ink)" stroke-width="4"/>`;s+=`<circle cx="${x}" cy="${y}" r="14" fill="${i%2?'#2f6fd6':'#1f8576'}"/>`}
+  if(n>18)s+=`<text x="${30+18*34}" y="88" class="tb">…</text>`;ch.innerHTML=s;
+  document.getElementById('chainRead').innerHTML=n===1?'1 monomer: a small molecule.':n<5?`${n} monomers linked: still short (an oligomer).`:`${n} monomers: a <span class="re">polymer</span>! Real polymer chains have thousands.`};
+ document.getElementById('addMono').onclick=()=>{n++;cd()};document.getElementById('add10').onclick=()=>{n+=10;cd()};document.getElementById('chainReset').onclick=()=>{n=1;cd()};cd();
+
+ // addition walk
+ const C=(x,y,t='C',c='#333')=>`<circle cx="${x}" cy="${y}" r="18" fill="${c}"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${t}</text>`;
+ const aw=document.getElementById('addWalk');
+ aw.addEventListener('walk',e=>{const k=e.detail;let s='';
+  const mono=(x,open)=>(open?`<path d="M${x} 95 H${x+50}" stroke="var(--ink)" stroke-width="4"/>`:`<path d="M${x} 90 H${x+50} M${x} 100 H${x+50}" stroke="var(--ink)" stroke-width="4"/>`)+C(x,95)+C(x+50,95);
+  if(k===0)s=mono(100)+mono(280)+mono(460)+`<text x="320" y="170" text-anchor="middle" class="t">C=C double bonds</text>`;
+  if(k===1)s=`<circle cx="40" cy="95" r="16" fill="var(--ox)"/><text x="40" y="70" text-anchor="middle" class="to">R•</text>`+mono(100)+mono(280)+mono(460);
+  if(k===2)s=`<circle cx="40" cy="95" r="16" fill="var(--ox)"/><path d="M56 95 H100" stroke="var(--ink)" stroke-width="4"/>`+mono(100,1)+`<path d="M150 95 H280" stroke="var(--ink)" stroke-width="4"/>`+mono(280,1)+`<text x="345" y="70" text-anchor="middle" class="to">•</text>`+mono(460)+`<text x="320" y="170" text-anchor="middle" class="t">the radical keeps moving to the chain end</text>`;
+  if(k===3)s=`<circle cx="40" cy="95" r="16" fill="var(--ox)"/><path d="M56 95 H600" stroke="var(--ink)" stroke-width="4"/>`+[100,150,240,290,380,430].map(x=>C(x,95)).join('')+`<circle cx="600" cy="95" r="16" fill="var(--ox)"/><text x="320" y="170" text-anchor="middle" class="tr">two radicals meet → chain ends</text>`;
+  document.getElementById('addSvg').innerHTML=s});aw.walkTo(0);
+ const cw=document.getElementById('conWalk');
+ cw.addEventListener('walk',e=>{const k=e.detail;let s='';
+  const A=`<rect x="60" y="70" width="190" height="50" rx="25" fill="#7d3420"/><text x="155" y="101" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">HOOC–(CH₂)₄–COOH</text>`;
+  const B=(x)=>`<rect x="${x}" y="70" width="170" height="50" rx="25" fill="#2f6fd6"/><text x="${x+85}" y="101" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">HO–CH₂CH₂–OH</text>`;
+  if(k===0)s=A+B(400);
+  if(k===1)s=A+B(330)+`<circle cx="262" cy="95" r="16" fill="#d64545"/><text x="262" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">OH</text><circle cx="318" cy="95" r="12" fill="#fff" stroke="#333"/><text x="318" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#333">H</text>`;
+  if(k>=2)s=A.replace('x="60"','x="60"')+B(270)+`<rect x="246" y="85" width="28" height="20" fill="var(--ox)"/><text x="260" y="145" text-anchor="middle" class="to" style="font-size:15px">ester link</text><circle cx="520" cy="60" r="22" fill="#5aa7c9"/><text x="520" y="66" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">H₂O</text><text x="520" y="105" text-anchor="middle" class="te" style="font-size:15px">released</text>`;
+  document.getElementById('conSvg').innerHTML=s});cw.walkTo(0);
+
+ // types
+ let ty='tp',state='';const pt=document.getElementById('ptype');
+ const chains=(xl,mode)=>{let s='';const amp=mode==='heat'&&ty==='tp'?22:mode==='stretch'?2:8;const sx=mode==='stretch'?1.25:1;
+  for(let r=0;r<4;r++){let d='';for(let x=0;x<=520;x+=20){const X=60+x*sx-(sx-1)*300,Y=40+r*48+Math.sin(x/30+r)*amp+(mode==='heat'&&ty==='tp'?Math.sin(x/11+r*2)*10:0);d+=(x?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${ty==='fi'?'#1f8576':'#2f6fd6'}" stroke-width="5" stroke-linecap="round"/>`}
+  if(xl)for(let r=0;r<3;r++)for(let k=0;k<xl;k++){const x=100+k*(420/Math.max(1,xl-1||1)),X=60+(x-60)*sx-(sx-1)*300+(sx-1)*60;s+=`<path d="M${X} ${44+r*48} V${36+(r+1)*48}" stroke="var(--ox)" stroke-width="4"/>`}
+  if(ty==='fi')for(let r=0;r<3;r++)for(let k=0;k<12;k++)s+=`<path d="M${80+k*40} ${48+r*48} V${32+(r+1)*48}" stroke="#7c4dbd" stroke-width="2" stroke-dasharray="3 4"/>`;
+  return s};
+ const tr={tp:['<b>Thermoplastic:</b> no cross-links.','🔥 Heated: the chains slide apart, so it <span class="ox">softens and can be reshaped</span>. Cool it and it hardens again (reversible). Think PVC pipe bending.','↔️ The chains slide past each other and it stays stretched.'],
+  ts:['<b>Thermoset:</b> strong <span class="ox">covalent cross-links</span> (orange) lock the chains.','🔥 Heated: the cross-links hold, so it <span class="re">stays hard</span> (and eventually chars rather than melting). Irreversible.','↔️ Barely budges: rigid.'],
+  el:['<b>Elastomer:</b> a loosely cross-linked network.','🔥 Heat doesn\'t melt the network.','↔️ Stretches easily under low stress… then <span class="re">snaps back</span> when you let go. Viscoelastic, like rubber.'],
+  fi:['<b>Fiber:</b> chains lined up neatly, held by <b>hydrogen bonds</b> (purple dashes), like nylon 6,6.','🔥 Strong forces between chains keep them organized.','↔️ Strong along the strand: very hard to pull apart.']};
+ const xlFor={tp:0,ts:6,el:2,fi:0};
+ const td=()=>{pt.innerHTML=chains(xlFor[ty],state);const t=tr[ty];document.getElementById('typeRead').innerHTML=state==='heat'?t[1]:state==='stretch'?t[2]:t[0];
+  document.querySelectorAll('#typeBtns button').forEach(b=>b.classList.toggle('on',b.dataset.t===ty))};
+ document.querySelectorAll('#typeBtns button').forEach(b=>b.onclick=()=>{ty=b.dataset.t;state='';td()});
+ document.getElementById('heat').onclick=()=>{state='heat';td()};document.getElementById('stretch').onclick=()=>{state='stretch';td();if(ty==='el'||ty==='tp'){}};document.getElementById('cool').onclick=()=>{state='';td()};td();
+
+ // crosslink slider
+ const xl=document.getElementById('xl'),xlr=document.getElementById('xlr');
+ const props=[['Strength & stiffness',1],['Thermal stability (heat resistance)',1],['Flexibility',-1],['Solubility (dissolves in solvents)',-1],['Swelling in water/solvents',-1],['Creep resistance',1]];
+ const xu=()=>{const v=+xlr.value;let s='';for(let r=0;r<4;r++){let d='';for(let x=0;x<=560;x+=20){d+=(x?'L':'M')+(40+x)+' '+(40+r*50+Math.sin(x/28+r)*8)}s+=`<path d="${d}" fill="none" stroke="#2f6fd6" stroke-width="5"/>`}
+  for(let r=0;r<3;r++)for(let k=0;k<v;k++){const x=60+((k*97+r*41)%520);s+=`<path d="M${x} ${44+r*50} V${36+(r+1)*50}" stroke="var(--ox)" stroke-width="4"/>`}
+  xl.innerHTML=s;document.getElementById('xlBars').innerHTML=props.map(([n,dir])=>{const val=dir>0?15+v*8.5:100-v*8.5;return `<div class="bar2" style="display:grid;grid-template-columns:13em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:4px 0"><b style="font-size:15px">${n}</b><div class="meter"><i style="width:${val}%;background:${dir>0?'var(--red)':'var(--e)'}"></i></div><span>${dir>0?'⬆':'⬇'}</span></div>`}).join('')};
+ xlr.addEventListener('input',xu);xu();
+
+ // big dig
+ const dig=document.getElementById('dig'),cr=document.getElementById('creep');
+ const du=()=>{const v=+cr.value;const fail=v>=9;const drop=v*2;let s=`<rect x="0" y="0" width="640" height="50" fill="#9aa4ab"/><text x="20" y="32" class="t" style="fill:#1b2530">roof slab (concrete)</text><rect x="0" y="230" width="640" height="30" fill="#555"/><text x="20" y="252" style="fill:#fff" font-size="15">road</text>`;
+  [160,320,480].forEach((x,i)=>{const d=fail&&i===1?0:drop;s+=`<rect x="${x-6}" y="20" width="12" height="${50+d}" fill="#7b8792"/><rect x="${x-10}" y="22" width="20" height="26" fill="#d9c27a" opacity=".8"/>`});
+  s+=fail?`<rect x="120" y="190" width="400" height="34" fill="#b9b4aa" transform="rotate(8 320 207)"/><text x="320" y="150" text-anchor="middle" class="to">anchors fail → panels fall</text>`:`<rect x="120" y="${70+drop}" width="400" height="34" fill="#b9b4aa"/><text x="320" y="${95+drop}" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2530">ceiling panel</text>`;
+  dig.innerHTML=s;document.getElementById('digRead').innerHTML=v===0?'Drag the slider: years of sustained load. Yellow = epoxy holding each bolt.':fail?'<span class="ox">Collapse.</span> A group of anchors failed, and the chain reaction dropped 26 tons of concrete.':`The epoxy is slowly <b>creeping</b>: the bolts pull out a little more every year under constant load.`};
+ cr.addEventListener('input',du);du();
+}
+</script>

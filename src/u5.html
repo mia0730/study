@@ -1,0 +1,245 @@
+@title: Covalent bonding &amp; polarity
+@part: B
+@intro: When two nonmetals meet, neither one wants to give up electrons, so they share. This topic covers how sharing works, how to name covalent compounds, and why "polar" vs. "nonpolar" decides whether a sealant keeps water out.
+@goals: Why atoms share|Drawing shared pairs|Single, double, triple bonds|Naming with prefixes|Ionic vs. covalent properties|Electronegativity &amp; polarity|Like dissolves like
+@chem: yes
+@done: You can draw shared electron pairs, name covalent compounds, tell polar from nonpolar bonds using electronegativity, and explain why polarity matters in buildings.
+<style>
+.ens{display:flex;height:34px;border-radius:10px;overflow:hidden;font-weight:700;font-size:14px;color:#fff;text-align:center}
+.ens div{display:flex;align-items:center;justify-content:center}
+#pair{transition:transform .8s ease}
+</style>
+
+<section class="step">
+ <h2>Covalent bond = sharing electrons</h2>
+ <p><b>Covalent bonding</b> happens between <b>nonmetals</b>. Instead of one atom giving an electron to another, they <b>share valence electrons</b> so both can fill their outer shell. Why bother? Drag the slider to bring two hydrogen atoms together:</p>
+ <div class="pic"><svg id="h2svg" viewBox="0 0 640 300" role="img" aria-label="Two hydrogen atoms approach; energy is lowest when they share electrons."></svg></div>
+ <input type="range" id="dist" min="0" max="100" value="100" aria-label="Distance between atoms">
+ <p class="readout" id="h2Read" aria-live="polite"></p>
+ <div class="grid">
+  <div class="card">⬇️ <b>Lower energy</b>: bonded atoms are "more comfortable" than lonely ones</div>
+  <div class="card">🧱 <b>More stable</b>: a more stable arrangement</div>
+  <div class="card">✅ <b>Full outer shell</b>: sharing completes it</div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>See the shared pairs</h2>
+ <p>Each overlap holds <b>shared pairs</b> of electrons. Dots (●) belong to one atom and crosses (×) to the other, but once shared they count for <b>both</b>. Tap a molecule:</p>
+ <div class="row" id="molBtns"></div>
+ <div class="pic"><svg id="molSvg" viewBox="0 0 640 340" role="img" aria-label="Dot-and-cross diagram of the chosen molecule."></svg></div>
+ <p class="readout" id="molRead" aria-live="polite"></p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="card"><b>Single bond</b> (—)<br>1 shared pair = 2 electrons</div>
+  <div class="card"><b>Double bond</b> (=)<br>2 shared pairs = 4 electrons</div>
+  <div class="card"><b>Triple bond</b> (≡)<br>3 shared pairs = 6 electrons</div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>How to draw a covalent bond (5 steps)</h2>
+ <div class="walk" id="drawWalk">
+  <div class="pic"><svg id="dwSvg" viewBox="0 0 640 200" role="img" aria-label="Water being drawn step by step."></svg></div>
+  <div class="wtext" aria-live="polite"></div>
+  <div class="wctl"><button type="button" class="wprev">← Back</button><button type="button" class="primary wnext">Next →</button><span class="wcount"></span></div>
+  <div class="walk-step"><b>1. Count the valence electrons.</b> H₂O: O has 6, each H has 1. Total = 6 + 1 + 1 = <b>8</b>.</div>
+  <div class="walk-step"><b>2. Choose the central atom:</b> the <b>least electronegative</b> one (but hydrogen is never in the middle, it only makes one bond). Here O goes in the middle.</div>
+  <div class="walk-step"><b>3. Draw single bonds</b> (lines) from the center to each outer atom. Each line = 2 shared electrons. That's 4 of the 8 used.</div>
+  <div class="walk-step"><b>4. Complete the outer shells</b> with the remaining electrons as dots (lone pairs). 4 left → 2 lone pairs on O. Now O has 8 ✔ and each H has 2 ✔ (hydrogen only needs 2).</div>
+  <div class="walk-step"><b>5. Need more?</b> If the central atom still doesn't have 8, turn a lone pair into an extra bond. Two shared pairs = double bond (O=O); three = triple bond (N≡N). Water doesn't need this. ✔</div>
+ </div>
+ <p>The slide's knowledge check: draw <b>CO₂</b> (O=C=O, two double bonds), <b>CCl₄</b> (C in the middle with 4 single bonds to Cl), and <b>H₂</b> (H–H). Try them in the molecule viewer above!</p>
+</section>
+
+<section class="step">
+ <h2>Covalent compounds all around a building</h2>
+ <div class="grid">
+  <div class="card">💧 <b>H₂O</b>: moisture in humidity, rain, and trapped water</div>
+  <div class="card">🪟 <b>SiO₂</b>: glass (silica) for windows, façades, insulation</div>
+  <div class="card">🔥 <b>CH₄</b>: natural gas for heating and cooking</div>
+  <div class="card">🚰 <b>PVC</b>: plumbing pipes, drainage, conduit</div>
+  <div class="card">🎨 <b>Paint resins</b>: covalent polymers in coatings</div>
+  <div class="card">🧴 <b>Sealants</b>: window sealant is covalent too</div>
+ </div>
+ <p style="margin-top:12px">More from the slides: ethanol (C₂H₅OH), glucose, acetone (nail polish remover), HCl, propane (C₃H₈), SO₂, ozone (O₃), and carbon monoxide (CO).</p>
+</section>
+
+<section class="step">
+ <h2>Naming covalent compounds: prefixes</h2>
+ <ol>
+  <li><b>First</b> part: the element with the <b>fewer</b> atoms.</li>
+  <li><b>Second</b> part: the element with <b>more</b> atoms, ending in "<b>-ide</b>".</li>
+  <li>Use a <b>prefix</b> to say how many of each atom. ("Mono" is usually dropped on the first element: CO is <b>carbon</b> monoxide.)</li>
+ </ol>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))" id="prefixes"></div>
+ <p>Examples: <b>CO</b> carbon <u>mon</u>oxide · <b>CO₂</b> carbon <u>di</u>oxide · <b>N₂O₃</b> <u>di</u>nitrogen <u>tri</u>oxide</p>
+ <div class="numq" data-a="sulfur hexafluoride|sulphur hexafluoride" data-why="1 S (no mono on the first) + 6 F = hexafluoride." data-hint="6 = hexa. Fluorine → fluoride."><label>Name SF₆</label><input type="text" aria-label="answer" style="width:14em"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="brf3" data-why="Bromine trifluoride = 1 Br + 3 F = BrF₃." data-hint="tri = 3."><label>Formula for bromine trifluoride (type BrF3)</label><input type="text" aria-label="answer"><button type="button">Check</button><div class="res"></div></div>
+ <div class="numq" data-a="dinitrogen tetroxide|dinitrogen tetraoxide" data-why="2 N = dinitrogen, 4 O = tetroxide." data-hint="di = 2, tetra = 4."><label>Name N₂O₄</label><input type="text" aria-label="answer" style="width:14em"><button type="button">Check</button><div class="res"></div></div>
+</section>
+
+<section class="step">
+ <h2>Ionic vs. covalent compounds</h2>
+ <table class="stack">
+  <thead><tr><th>Property</th><th>⚡ Ionic</th><th>🤝 Covalent</th></tr></thead>
+  <tbody>
+   <tr><td>Melting point</td><td>High</td><td>Low</td></tr>
+   <tr><td>Boiling point</td><td>High</td><td>Low</td></tr>
+   <tr><td>Conducts electricity</td><td>Yes, but only when molten (or dissolved)</td><td>No</td></tr>
+   <tr><td>Dissolves in water</td><td>Yes</td><td>No (generally)</td></tr>
+   <tr><td>Polarity</td><td>High</td><td>Low</td></tr>
+   <tr><td>State</td><td>Solids</td><td>All 3: solid, liquid, gas</td></tr>
+  </tbody>
+ </table>
+ <div class="sort" data-hint="Metal + nonmetal = ionic. Nonmetals only = covalent.">
+  <div class="item" data-k="i" data-why="Na (metal) + Cl (nonmetal)."><span class="q">NaCl</span><button type="button" data-pick="i">Ionic</button><button type="button" data-pick="c">Covalent</button></div>
+  <div class="item" data-k="c" data-why="C and O are both nonmetals."><span class="q">CO₂</span><button type="button" data-pick="i">Ionic</button><button type="button" data-pick="c">Covalent</button></div>
+  <div class="item" data-k="i" data-why="Ca (metal) + F (nonmetal)."><span class="q">CaF₂</span><button type="button" data-pick="i">Ionic</button><button type="button" data-pick="c">Covalent</button></div>
+  <div class="item" data-k="c" data-why="C and H are nonmetals."><span class="q">CH₄</span><button type="button" data-pick="i">Ionic</button><button type="button" data-pick="c">Covalent</button></div>
+  <div class="item" data-k="c" data-why="S and F are nonmetals."><span class="q">SF₆</span><button type="button" data-pick="i">Ionic</button><button type="button" data-pick="c">Covalent</button></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Electronegativity: the tug-of-war</h2>
+ <p><b>Electronegativity</b> is an atom's ability to <b>pull shared electrons toward itself</b>. Every element has a value on <b>Pauling's scale, from 0 to 4</b>. Fluorine is the strongest (4.0). Your professor says these ranges are <b>important</b>:</p>
+ <div class="ens"><div style="flex:4;background:#1f8576">0.0 – 0.4<br>nonpolar covalent</div><div style="flex:13;background:#2f6fd6">0.4 – 1.7 polar covalent</div><div style="flex:8;background:#c2521f">&gt; 1.7 ionic</div></div>
+ <p class="small">(the difference in electronegativity between the two atoms)</p>
+ <p>Pick two atoms and watch where the shared pair goes:</p>
+ <div class="row"><select id="e1" aria-label="Atom 1"></select><b>–</b><select id="e2" aria-label="Atom 2"></select></div>
+ <div class="pic"><svg viewBox="0 0 640 200" role="img" aria-label="Two atoms pulling on a shared electron pair.">
+  <circle cx="180" cy="100" r="60" fill="var(--es)" stroke="var(--e)" stroke-width="3"/><circle cx="460" cy="100" r="60" fill="var(--es)" stroke="var(--e)" stroke-width="3"/>
+  <text id="s1" x="180" y="112" text-anchor="middle" class="tb" style="font-size:36px">H</text><text id="s2" x="460" y="112" text-anchor="middle" class="tb" style="font-size:36px">Cl</text>
+  <text id="d1" x="180" y="30" text-anchor="middle" class="to" style="font-size:22px"></text><text id="d2" x="460" y="30" text-anchor="middle" class="tr" style="font-size:22px"></text>
+  <g id="pair"><circle cx="312" cy="100" r="10" fill="var(--ox)"/><circle cx="328" cy="100" r="10" fill="var(--ox)"/></g>
+  <text id="en1" x="180" y="190" text-anchor="middle" class="tm"></text><text id="en2" x="460" y="190" text-anchor="middle" class="tm"></text>
+ </svg></div>
+ <p class="readout" id="enRead" aria-live="polite"></p>
+ <p class="small">Values: rounded Pauling numbers (H 2.1, C 2.5, N 3.0, O 3.5, F 4.0, Cl 3.0, Na 0.9…).</p>
+</section>
+
+<section class="step">
+ <h2>Polar vs. nonpolar</h2>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+  <div class="card" style="background:var(--reds)"><h3>Nonpolar covalent</h3>Electrons shared <b>equally</b>. There's no big electronegativity difference (identical atoms, like Cl–Cl, H–H).</div>
+  <div class="card" style="background:var(--es)"><h3>Polar covalent</h3>Electrons shared <b>unequally</b>. They sit closer to the more electronegative atom, which becomes slightly negative (δ−) while the other becomes slightly positive (δ+).</div>
+ </div>
+ <p>Polarity only applies to <b>covalent</b> bonds. The slide's knowledge check:</p>
+ <div class="sort" data-hint="Find the electronegativity difference: 0–0.4 nonpolar, 0.4–1.7 polar, over 1.7 ionic.">
+  <div class="item" data-k="i" data-why="Trick question! Na is a metal: 3.0 − 0.9 = 2.1, so it's ionic, not covalent."><span class="q">Na–Cl</span><button type="button" data-pick="n">Nonpolar</button><button type="button" data-pick="p">Polar</button><button type="button" data-pick="i">Ionic</button></div>
+  <div class="item" data-k="p" data-why="3.0 − 2.1 = 0.9: polar."><span class="q">H–Cl</span><button type="button" data-pick="n">Nonpolar</button><button type="button" data-pick="p">Polar</button><button type="button" data-pick="i">Ionic</button></div>
+  <div class="item" data-k="n" data-why="Same atom: difference 0, nonpolar."><span class="q">Cl–Cl</span><button type="button" data-pick="n">Nonpolar</button><button type="button" data-pick="p">Polar</button><button type="button" data-pick="i">Ionic</button></div>
+  <div class="item" data-k="p" data-why="3.5 − 3.0 = 0.5: polar."><span class="q">N–O</span><button type="button" data-pick="n">Nonpolar</button><button type="button" data-pick="p">Polar</button><button type="button" data-pick="i">Ionic</button></div>
+  <div class="item" data-k="p" data-why="3.5 − 2.1 = 1.4: polar (this is why water is polar!)."><span class="q">O–H</span><button type="button" data-pick="n">Nonpolar</button><button type="button" data-pick="p">Polar</button><button type="button" data-pick="i">Ionic</button></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Why polarity matters: like dissolves like</h2>
+ <div class="two">
+  <div>
+   <p><b>Polar dissolves polar</b> (water dissolves salt and other ionic compounds). <b>Nonpolar dissolves nonpolar</b> (oils, organic compounds). That's why <b>oil and water don't mix</b>: oil is nonpolar and water is polar.</p>
+   <div class="row"><button type="button" class="toggle" aria-pressed="false" id="shake">🫙 Shake the jar</button></div>
+   <p class="readout" id="jarRead" aria-live="polite">Oil floats on water.</p>
+  </div>
+  <div class="pic"><svg viewBox="0 0 300 260" role="img" aria-label="A jar of oil and water.">
+   <path d="M70 30 V220 Q70 245 95 245 H205 Q230 245 230 220 V30" fill="none" stroke="var(--steel)" stroke-width="4"/>
+   <rect x="73" y="140" width="154" height="102" rx="18" fill="#9fd0ea"/><rect id="oilL" x="73" y="80" width="154" height="60" fill="#f1cc5a" class="mv"/>
+   <g id="drops" opacity="0"></g>
+  </svg></div>
+ </div>
+ <h3>In the built environment</h3>
+ <div class="grid">
+  <div class="card">🛡 <b>Waterproof coatings</b> are nonpolar: they repel water and keep buildings dry</div>
+  <div class="card">🪵 <b>Nonpolar sealant</b> protects wood from rotting</div>
+  <div class="card">🧴 <b>Sealants</b> bond to concrete, glass, and metal</div>
+  <div class="card">🧽 <b>Cleaning</b>: polar cleaners for polar messes, nonpolar cleaners for oil and grease</div>
+ </div>
+ <div class="pic"><svg viewBox="0 0 640 150" role="img" aria-label="Water spreads out on a polar surface and beads up on a nonpolar surface.">
+  <rect x="20" y="100" width="280" height="30" fill="#b9b4aa"/><path d="M60 100 Q160 80 260 100 Z" fill="#5aa7c9"/>
+  <rect x="340" y="100" width="280" height="30" fill="#7b5a3a"/><circle cx="440" cy="80" r="22" fill="#5aa7c9"/><circle cx="520" cy="84" r="16" fill="#5aa7c9"/>
+  <text x="160" y="40" text-anchor="middle" class="t">polar surface: water spreads (wets)</text><text x="480" y="40" text-anchor="middle" class="t">nonpolar coating: water beads up</text>
+ </svg></div>
+ <table class="stack">
+  <thead><tr><th></th><th>Polar covalent</th><th>Nonpolar covalent</th></tr></thead>
+  <tbody>
+   <tr><td>Sharing</td><td>unequal</td><td>equal</td></tr>
+   <tr><td>Charge</td><td>one side δ+, other side δ− (a dipole)</td><td>evenly spread, no dipole</td></tr>
+   <tr><td>With water</td><td>usually mixes (hydrophilic)</td><td>doesn't mix (hydrophobic)</td></tr>
+   <tr><td>Boiling point</td><td>often higher</td><td>often lower</td></tr>
+   <tr><td>Examples</td><td>H₂O, NH₃, HCl</td><td>H₂, Cl₂, CH₄, oils</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<script>
+{
+ // H2 energy
+ const hs=document.getElementById('h2svg'),dist=document.getElementById('dist'),hr=document.getElementById('h2Read');
+ const curve=x=>{const d=0.7+x*0.03;return 40/(d**4)-50/(d**2)};
+ let path='';for(let x=0;x<=100;x+=2){const y=150-curve(x)*3.2;path+=(x?'L':'M')+(360+x*2.6)+' '+Math.max(10,Math.min(290,y))}
+ const h2=()=>{const v=+dist.value;const gap=60+v*1.4;const y=150-curve(v)*3.2;const bonded=v<35&&v>8;
+  hs.innerHTML=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="360" y="24" class="tm">energy</text><text x="560" y="290" class="tm">distance →</text>
+  <circle cx="${360+v*2.6}" cy="${Math.max(10,Math.min(290,y))}" r="9" fill="var(--ox)"/>
+  <circle cx="${170-gap/2}" cy="150" r="50" fill="var(--es)" stroke="var(--e)" stroke-width="3"/><circle cx="${170+gap/2}" cy="150" r="50" fill="var(--es)" stroke="var(--e)" stroke-width="3"/>
+  <text x="${170-gap/2}" y="160" text-anchor="middle" class="tb">H</text><text x="${170+gap/2}" y="160" text-anchor="middle" class="tb">H</text>
+  <circle cx="${bonded?163:170-gap/2-30}" cy="${bonded?150:150}" r="8" fill="var(--ox)"/><circle cx="${bonded?177:170+gap/2+30}" cy="150" r="8" fill="var(--ox)"/>`;
+  hr.innerHTML=v>60?'Far apart: each H has just 1 electron. Not stable.':bonded?'<span class="re">Bonded!</span> They share a pair of electrons, and the energy is at its <b>lowest</b>. Each H now "has" 2 electrons, a full first shell.':v<=8?'Too close: the nuclei push each other apart, so the energy shoots up.':'Getting closer: the energy is starting to drop…'};
+ dist.addEventListener('input',h2);h2();
+
+ // dot-cross molecules
+ const MOL={
+  'H₂':{atoms:[['H',250,170,55,0,'x'],['H',390,170,55,0,'o']],bonds:[[0,1,1]],t:'H–H: one shared pair. Each H now has 2 electrons (full).'},
+  'H₂O':{atoms:[['O',320,180,62,4,'o'],['H',220,110,48,0,'x'],['H',420,110,48,0,'x']],bonds:[[0,1,1],[0,2,1]],t:'Water: O shares one pair with each H and keeps 2 lone pairs. O has 8 ✔, each H has 2 ✔.'},
+  'NH₃':{atoms:[['N',320,170,62,2,'o'],['H',200,170,48,0,'x'],['H',440,170,48,0,'x'],['H',320,290,48,0,'x']],bonds:[[0,1,1],[0,2,1],[0,3,1]],t:'Ammonia: N shares 3 pairs and keeps 1 lone pair.'},
+  'CH₄':{atoms:[['C',320,170,62,0,'o'],['H',200,170,48,0,'x'],['H',440,170,48,0,'x'],['H',320,50,48,0,'x'],['H',320,290,48,0,'x']],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],t:'Methane: C shares 4 pairs, one with each H. Natural gas!'},
+  'HCl':{atoms:[['H',240,170,48,0,'x'],['Cl',380,170,62,6,'o']],bonds:[[0,1,1]],t:'Hydrogen chloride: one shared pair; Cl keeps 3 lone pairs.'},
+  'O₂':{atoms:[['O',255,170,60,4,'x'],['O',385,170,60,4,'o']],bonds:[[0,1,2]],t:'O=O: TWO shared pairs make a double bond.'},
+  'CO₂':{atoms:[['C',320,170,58,0,'o'],['O',190,170,58,4,'x'],['O',450,170,58,4,'x']],bonds:[[0,1,2],[0,2,2]],t:'O=C=O: two double bonds. C has 8 ✔, each O has 8 ✔.'},
+  'N₂':{atoms:[['N',255,170,60,2,'x'],['N',385,170,60,2,'o']],bonds:[[0,1,3]],t:'N≡N: THREE shared pairs make a triple bond. Very strong!'}};
+ const mb=document.getElementById('molBtns');mb.innerHTML=Object.keys(MOL).map(k=>`<button type="button" data-m="${k}">${k}</button>`).join('');
+ const mk=(t,x,y)=>t==='o'?`<circle cx="${x}" cy="${y}" r="7" fill="var(--ox)"/>`:`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="22" font-weight="800" fill="var(--e)">×</text>`;
+ const drawMol=k=>{const m=MOL[k];let s='';
+  m.atoms.forEach(([sym,x,y,r])=>{s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".7"/>`});
+  const dirs=m.atoms.map(()=>[]);
+  m.bonds.forEach(([a,b,n])=>{const A=m.atoms[a],B=m.atoms[b];const dx=B[1]-A[1],dy=B[2]-A[2],L=Math.hypot(dx,dy);const ux=dx/L,uy=dy/L,px=-uy,py=ux;
+   const mx=A[1]+ux*(A[3]-(A[3]+B[3]-L)/2),my=A[2]+uy*(A[3]-(A[3]+B[3]-L)/2);
+   dirs[a].push(Math.atan2(dy,dx));dirs[b].push(Math.atan2(-dy,-dx));
+   for(let i=0;i<n;i++){const off=(i-(n-1)/2)*20;s+=mk(A[5],mx-ux*7+px*off,my-uy*7+py*off)+mk(B[5],mx+ux*7+px*off,my+uy*7+py*off)}});
+  m.atoms.forEach(([sym,x,y,r,lone,t],i)=>{s+=`<text x="${x}" y="${y+12}" text-anchor="middle" class="tb" style="font-size:34px">${sym}</text>`;
+   if(lone){const cand=[0,90,180,270,45,135,225,315].map(d=>d*Math.PI/180).filter(a=>dirs[i].every(b=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)))>1.0));
+    for(let p=0;p<lone/2;p++){const a=cand[p%cand.length];const cx=x+Math.cos(a)*(r-16),cy=y+Math.sin(a)*(r-16);const tx=-Math.sin(a)*8,ty=Math.cos(a)*8;s+=mk(t,cx+tx,cy+ty)+mk(t,cx-tx,cy-ty)}}});
+  document.getElementById('molSvg').innerHTML=s;document.getElementById('molRead').innerHTML=m.t;mb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===k))};
+ mb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawMol(b.dataset.m)});drawMol('H₂O');
+
+ // draw walk
+ const dw=document.getElementById('drawWalk');
+ dw.addEventListener('walk',e=>{const k=e.detail;let s='';
+  const H1=k>=1?[200,110]:[120,110],O=k>=1?[320,110]:[320,110],H2=k>=1?[440,110]:[520,110];
+  s+=`<text x="${H1[0]}" y="${H1[1]+14}" text-anchor="middle" class="tb" style="font-size:44px">H</text><text x="${O[0]}" y="${O[1]+14}" text-anchor="middle" class="tb" style="font-size:44px">O</text><text x="${H2[0]}" y="${H2[1]+14}" text-anchor="middle" class="tb" style="font-size:44px">H</text>`;
+  if(k===0)s+=`<text x="320" y="185" text-anchor="middle" class="t">6 + 1 + 1 = 8 valence electrons</text>`;
+  if(k>=2)s+=`<path d="M228 110 H292 M348 110 H412" stroke="var(--ink)" stroke-width="5"/>`;
+  if(k>=3)s+=`<circle cx="310" cy="72" r="6" fill="var(--ox)"/><circle cx="330" cy="72" r="6" fill="var(--ox)"/><circle cx="310" cy="150" r="6" fill="var(--ox)"/><circle cx="330" cy="150" r="6" fill="var(--ox)"/><text x="320" y="195" text-anchor="middle" class="tr">O: 2 bonds + 2 lone pairs = 8 ✔</text>`;
+  document.getElementById('dwSvg').innerHTML=s});dw.walkTo(0);
+
+ // prefixes
+ const P=['mono','di','tri','tetra','penta','hexa','hepta','octa','nona','deca'];
+ document.getElementById('prefixes').innerHTML=P.map((p,i)=>`<button type="button" class="flip" style="min-height:80px"><span class="front">${i+1}</span><span class="hint">tap</span><span class="back"><b>${p}-</b></span></button>`).join('');
+
+ // electronegativity
+ const L=['H','C','N','O','F','Cl','Br','I','S','P','Na','K','Mg','Ca','Li','Si'];const e1=document.getElementById('e1'),e2=document.getElementById('e2');
+ e1.innerHTML=e2.innerHTML=L.map(s=>`<option value="${s}">${CHEM.el(s).name} (${CHEM.EN[s]})</option>`).join('');e1.value='H';e2.value='Cl';
+ const en=()=>{const a=e1.value,b=e2.value,A=CHEM.EN[a],B=CHEM.EN[b],d=Math.abs(A-B);const dd=Math.round(d*10)/10;
+  document.getElementById('s1').textContent=a;document.getElementById('s2').textContent=b;document.getElementById('en1').textContent='EN '+A;document.getElementById('en2').textContent='EN '+B;
+  const shift=dd>1.7?140:(B-A)*60;document.getElementById('pair').style.transform=`translateX(${Math.max(-140,Math.min(140,shift))}px)`;
+  const pol=dd>1.7?'ionic':dd>0.4?'polar':'nonpolar';
+  document.getElementById('d1').textContent=pol==='nonpolar'?'':(A<B?'δ+':'δ−');document.getElementById('d2').textContent=pol==='nonpolar'?'':(A<B?'δ−':'δ+');
+  document.getElementById('enRead').innerHTML=`Difference = |${A} − ${B}| = <b>${dd.toFixed(1)}</b> → `+(pol==='ionic'?'<span class="ox">IONIC bond</span>: the electron is basically taken.':pol==='polar'?'<span class="el">POLAR covalent</span>: shared unequally, pulled toward '+(A>B?a:b)+'.':'<span class="re">NONPOLAR covalent</span>: shared (about) equally.')};
+ e1.onchange=e2.onchange=en;en();
+
+ // jar
+ const sh=document.getElementById('shake');sh.onclick=()=>{const on=sh.getAttribute('aria-pressed')!=='true';sh.setAttribute('aria-pressed',on);const o=document.getElementById('oilL');const d=document.getElementById('drops');
+  if(on){o.style.opacity=.15;let s='';for(let i=0;i<22;i++)s+=`<circle cx="${85+((i*41)%130)}" cy="${90+((i*67)%140)}" r="${5+(i%4)*2}" fill="#f1cc5a"/>`;d.innerHTML=s;d.setAttribute('opacity',1);document.getElementById('jarRead').textContent='Shaken: oil breaks into droplets… but they never dissolve. Give it a minute and they float back up.';sh.textContent='⏳ Let it settle'}
+  else{o.style.opacity=1;d.setAttribute('opacity',0);document.getElementById('jarRead').textContent='Settled: nonpolar oil floats on top of polar water. Like dissolves like!';sh.textContent='🫙 Shake the jar'}};
+}
+</script>

@@ -1,0 +1,206 @@
+@title: Wood
+@part: C
+@intro: Wood is a renewable, carbon-storing natural composite. Cellulose fibers give it strength and lignin glues them together. This topic covers wood's structure, how moisture and insects attack it, and how we treat it, all the way up to compressed "super wood."
+@goals: Structure: mm → µm → nm|Cellulose, lignin, hydrogen bonds|Growth rings &amp; cross-section|Grain, species, specific gravity|Moisture|Insects|Treatments &amp; fire|Super wood &amp; sustainability
+@done: You can describe wood's structure and chemistry, explain how moisture and insects damage it, and choose the right treatment.
+<style>
+.zoombtns{display:flex;gap:8px;flex-wrap:wrap}
+.sgbar{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:4px 0;font-size:16px}
+.sgbar .b{height:18px;border-radius:5px;background:#c48a4a}
+#board{transition:all .5s}
+</style>
+
+<section class="step">
+ <h2>Why construction managers care about wood</h2>
+ <div class="grid">
+  <div class="card">🌲 <b>Renewable</b></div><div class="card">🫧 <b>Stores carbon</b> for its whole life</div><div class="card">🏠 Widely used in <b>residential</b> construction</div><div class="card">🏢 <b>Mass timber</b> (like CLT, cross-laminated timber) is growing in larger buildings</div><div class="card">⚠️ Performance depends on <b>moisture, insects, and treatment</b></div>
+ </div>
+ <h3>Discussion: would you build a 10-story building from wood?</h3>
+ <div class="two">
+  <div class="card" style="background:var(--reds)"><b>Why some say yes:</b> renewable and sustainable, stores carbon, lightweight, fast construction, mass timber technology</div>
+  <div class="card" style="background:var(--oxs)"><b>Why some hesitate:</b> moisture damage, termites and decay, fire concerns, building code limits, long-term maintenance</div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Zoom in: wood's structure</h2>
+ <p>Wood has a <b>hierarchical</b> structure, from the millimeter scale down to molecules. Zoom in:</p>
+ <div class="zoombtns" id="zoomBtns"><button type="button" data-z="0">🌳 Log (cm)</button><button type="button" data-z="1">🔍 mm: rings</button><button type="button" data-z="2">🔬 µm: cells</button><button type="button" data-z="3">⚛️ nm: cell wall</button></div>
+ <div class="pic"><svg id="zoom" viewBox="0 0 640 300" role="img" aria-label="Wood structure at different scales."></svg></div>
+ <p class="readout" id="zoomRead" aria-live="polite"></p>
+</section>
+
+<section class="step">
+ <h2>A natural composite: cellulose + lignin + hydrogen bonds</h2>
+ <p>Wood is a <b>natural composite</b>: <b>cellulose fibers</b> (strength) held together by <b>lignin</b> (a natural glue). The slide's takeaway:</p>
+ <div class="grid">
+  <div class="card" style="background:var(--reds)"><b>CELLULOSE = STRENGTH</b><br>long fibers that carry load</div>
+  <div class="card" style="background:var(--oxs)"><b>LIGNIN = RIGIDITY</b><br>fills the spaces between fibers</div>
+  <div class="card" style="background:var(--es)"><b>HYDROGEN BONDS = STIFFNESS</b><br>hold the cellulose fibers together</div>
+ </div>
+ <p style="margin-top:12px"><b>Question:</b> wood is mostly carbon, hydrogen, and oxygen, so why is it strong enough to hold up a building? <b>Answer:</b> strong cellulose fibers are reinforced by lignin and hydrogen bonding, making a natural structural material. That's why wood works for beams, columns, roof trusses, and mass timber.</p>
+ <h3>Lignin up close</h3>
+ <ul>
+  <li>A <b>polymer</b> that gives structural support to cell walls by filling the space between cellulose fibers</li>
+  <li>Made by polymerizing <b>3 monolignols</b> (alcohols: p-coumaryl, coniferyl, and sinapyl alcohol), which are made in the cytoplasm, moved to the cell wall, then oxidized and polymerized</li>
+  <li><b>Highly crosslinked</b>, <b>chemically resistant</b>, and <b>hydrophobic</b> (repels water)</li>
+  <li>Protects the plant from being broken down by <b>microorganisms</b></li>
+ </ul>
+</section>
+
+<section class="step">
+ <h2>Reading a log's cross-section</h2>
+ <p>Tap each part:</p>
+ <div class="pic"><svg id="xs" viewBox="0 0 640 320" role="img" aria-label="Log cross-section with bark, cambium, sapwood, heartwood, pith and growth rings."></svg></div>
+ <p class="readout" id="xsRead" aria-live="polite">Tap a label.</p>
+ <p><b>Growth rings</b> show a tree's yearly growth, so you can read its <b>age</b> and the conditions it grew in (wide rings = rainy seasons, narrow = dry, plus scars from forest fires). Each year has <b>earlywood</b> (spring and early summer: lighter, fast growth) and <b>latewood</b> (late summer and fall: darker, denser).</p>
+</section>
+
+<section class="step">
+ <h2>Strength: grain direction and species</h2>
+ <p>Wood is <b>stronger along the grain than across it</b>, so orientation matters in structural use. Tap the load direction:</p>
+ <div class="pic"><svg id="grain" viewBox="0 0 640 220" role="img" aria-label="A wood beam loaded along or across the grain."></svg></div>
+ <div class="row"><button type="button" class="toggle" aria-pressed="true" id="gAlong">Load along the grain</button><button type="button" class="toggle" aria-pressed="false" id="gAcross">Load across the grain</button></div>
+ <p class="readout" id="grainRead" aria-live="polite"></p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+  <div class="card"><b>🌲 Pine</b> (softwood): framing lumber, roof trusses, residential construction</div>
+  <div class="card"><b>🌳 Oak</b> (hardwood): flooring, stairs, interior finishes</div>
+  <div class="card"><b>🪵 Cedar</b>: exterior siding, decking, outdoor use. It naturally resists moisture, decay, and insects better than many softwoods.</div>
+ </div>
+ <p><b>Softwoods</b> (pine, spruce) are generally less dense and less strong than <b>hardwoods</b> (oak, maple), but still fine for many construction uses.</p>
+</section>
+
+<section class="step">
+ <h2>Specific gravity (SG)</h2>
+ <p><b>Specific gravity</b> = density relative to water. Denser woods tend to be <b>stronger and stiffer</b>, but harder to work with (hard and brittle). The slide also notes that high-SG wood swells more. SG ranges from <b>under 0.3</b> (some softwoods) to <b>over 1.0</b> (dense tropical hardwoods, which sink!).</p>
+ <div id="sgBars"></div>
+ <p class="small">SG at 12% moisture, from the slide's table.</p>
+ <div class="check" data-a="0" data-why="SG above 1.0 means denser than water, so it sinks.">
+  <p>A tropical hardwood has an SG of 1.1. In water it will…</p>
+  <div class="opts"><button>sink</button><button>float</button><button>dissolve</button></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Moisture: wood's biggest variable</h2>
+ <p>Wood is <b>hygroscopic</b>: it absorbs and releases moisture from the air around it, and changes size and shape as it does. Drag the moisture content:</p>
+ <div class="pic"><svg id="mc" viewBox="0 0 640 230" role="img" aria-label="A floorboard changing shape with moisture content."></svg></div>
+ <input type="range" id="mcr" min="0" max="30" value="9" aria-label="Moisture content percent">
+ <p class="readout" id="mcRead" aria-live="polite"></p>
+ <div class="callout"><b>Ideal moisture content for construction: 6–12%.</b> When wood dries, <b>free water</b> leaves the cell cavities first, then the <b>bound water</b> in the cell walls (that's when it starts shrinking).</div>
+ <p><b>Construction example:</b> install flooring before the wood is properly dried and you get <b>cupping/warping, gaps, cracks, sticking doors, and poor fit</b>. That's why moisture is measured with a <b>wood moisture meter</b> before installation.</p>
+ <h3>4 ways to dry wood</h3>
+ <div class="grid">
+  <div class="card"><b>1. Air drying</b>: several months to years</div><div class="card"><b>2. Kiln drying</b>: temperature- and humidity-controlled chamber (fast)</div><div class="card"><b>3. Dehumidification</b>: a dehumidifier with air or kiln drying</div><div class="card"><b>4. Microwave</b>: needs specialized equipment</div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Insects: termites vs. carpenter ants</h2>
+ <div class="two">
+  <div class="card"><h3>🐜 Termites</h3><b>Eat wood.</b> They digest cellulose with the help of <b>bacteria in their guts</b>. They enter through small cracks and tunnel through the wood, weakening floors, walls, even roofs.</div>
+  <div class="card"><h3>🐜 Carpenter ants</h3><b>Do NOT eat wood.</b> They <b>excavate tunnels</b> to make nests. The damage builds over time as the nest grows, weakening the wood.</div>
+ </div>
+ <div class="callout r"><b>Prevention:</b> both prefer <b>damp</b> wood (easier to dig and a water source). So <b>control moisture</b>: fix leaks and make sure water drains away from the foundation.</div>
+ <div class="check" data-a="1" data-why="Termites digest cellulose with gut bacteria; carpenter ants only dig nests.">
+  <p>Which insect actually eats (digests) the wood?</p>
+  <div class="opts"><button>Carpenter ants</button><button>Termites</button><button>Both</button></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>Durability &amp; treatment</h2>
+ <p>Some species (<b>cedar, redwood</b>) naturally resist decay and insects because of their <b>natural oils and resins</b>. Others (<b>pine, spruce</b>) may need <b>preservatives</b>. Tap each treatment:</p>
+ <div class="tabs">
+  <div class="tablist"><button type="button" data-tab="pt">Pressure treating</button><button type="button" data-tab="fr">Fire retardant</button><button type="button" data-tab="sc">Surface coatings</button><button type="button" data-tab="jk">Janka hardness</button></div>
+  <div data-panel="pt"><div class="pic"><svg id="ptSvg" viewBox="0 0 640 180" role="img" aria-label="Preservative being forced into wood inside a pressure vessel."></svg></div><div class="row"><button type="button" class="primary" id="ptGo">Pressurize</button></div><p>Wood goes into a <b>pressure vessel</b>, and preservatives are <b>forced in under high pressure</b>. The preservatives (waterborne or oilborne) can include <b>copper, chromium, and boron</b>. Used for outdoor decking, fencing, and structural lumber.</p></div>
+  <div data-panel="fr"><p>Chemicals make wood more fire-resistant by reducing flammability and slowing flame spread (sprayed or soaked):</p>
+   <div class="pic"><svg id="intu" viewBox="0 0 640 170" role="img" aria-label="Intumescent coating swells into a thick insulating layer in a fire."></svg></div><div class="row"><button type="button" class="ox toggle" aria-pressed="false" id="fire">🔥 Fire!</button></div>
+   <ul><li><b>Intumescent coatings</b>: when heated, the coating <b>swells into a thick protective layer</b> that insulates the wood (works on steel beams too).</li><li><b>Chemical treatments</b>: ammonium sulfate, ammonium phosphate, boric acid. They form a layer of <b>gas or foam</b> around the wood when heated, which helps prevent ignition.</li></ul></div>
+  <div data-panel="sc"><p>Paints, stains, varnishes, and sealants improve durability and resistance to damage. The choice depends on the application and the level of protection needed. (Remember Topic 5: nonpolar sealants repel water!)</p></div>
+  <div data-panel="jk"><p>The <b>Janka test</b> measures hardness: the force needed to push a <b>steel ball</b> into the wood to <b>half its diameter</b>. Higher Janka = harder (cottonwood is soft; Brazilian walnut and cherry are very hard).</p></div>
+ </div>
+</section>
+
+<section class="step">
+ <h2>"Super wood" and sustainability</h2>
+ <p>The biggest problem with wood? It burns and it rots. Researchers found a fix:</p>
+ <div class="walk" id="swWalk">
+  <div class="pic"><svg id="swSvg" viewBox="0 0 640 220" role="img" aria-label="Natural wood is chemically treated to remove some lignin, then hot-pressed to one-fifth of its thickness."></svg></div>
+  <div class="wtext" aria-live="polite"></div>
+  <div class="wctl"><button type="button" class="wprev">← Back</button><button type="button" class="primary wnext">Next →</button><span class="wcount"></span></div>
+  <div class="walk-step"><b>Natural wood</b> (even soft balsa) is full of open channels (lumina) that let oxygen in and help it burn.</div>
+  <div class="walk-step"><b>1. Chemical treatment:</b> soak in <b>sodium hydroxide + sodium sulfite</b> to remove <b>some (not all)</b> of the lignin, about half.</div>
+  <div class="walk-step"><b>2. Hot pressing:</b> compress it with heat (~150 °F) and intense pressure to about <b>one-fifth of its thickness</b>. The cellulose packs so tightly it forms <b>extremely strong hydrogen bonds</b>.</div>
+  <div class="walk-step"><b>Result:</b> a dense wood with no open channels. When it burns, it forms an insulating <b>char layer</b>, which can double ignition time and cut peak heat release by over a third. <b>Balance:</b> lignin also gives strength, so remove enough to compress but not so much that it weakens.</div>
+ </div>
+ <h3>Wood and sustainability</h3>
+ <div class="pic"><svg viewBox="0 0 640 170" role="img" aria-label="Carbon footprint: wood lower, steel and concrete higher.">
+  <rect x="80" y="110" width="110" height="40" fill="#c48a4a"/><rect x="265" y="40" width="110" height="110" fill="#7b8792"/><rect x="450" y="55" width="110" height="95" fill="#b9b4aa"/>
+  <text x="135" y="165" text-anchor="middle" class="t" style="font-size:15px">Wood: lower</text><text x="320" y="165" text-anchor="middle" class="t" style="font-size:15px">Steel: higher</text><text x="505" y="165" text-anchor="middle" class="t" style="font-size:15px">Concrete: higher</text>
+  <text x="320" y="25" text-anchor="middle" class="tm" style="font-size:14px">carbon footprint (illustration)</text>
+ </svg></div>
+ <p>Trees absorb CO₂ as they grow, and that carbon <b>stays stored</b> in wood products. Engineered wood (<b>CLT, glulam, LVL</b>) supports mass timber construction. <b>Why does wood have a lower carbon footprint?</b> Wood stores carbon and usually takes <b>less energy to produce</b> than steel or concrete.</p>
+</section>
+
+<script>
+{
+ // zoom
+ const Z=[
+  ['A log: the whole tree trunk.',()=>`<circle cx="320" cy="150" r="120" fill="#c48a4a" stroke="#6b4423" stroke-width="12"/>`+[100,80,60,40,20].map(r=>`<circle cx="320" cy="150" r="${r}" fill="none" stroke="#9b6a3a" stroke-width="3"/>`).join('')+`<rect x="340" y="40" width="60" height="60" fill="none" stroke="var(--ox)" stroke-width="4"/>`],
+  ['<b>mm scale (macrostructure):</b> growth rings. Each band is one year of growth.',()=>[...Array(8)].map((_,i)=>`<rect x="${40+i*72}" y="30" width="50" height="240" fill="#d9a066"/><rect x="${90+i*72}" y="30" width="22" height="240" fill="#9b6a3a"/>`).join('')+`<rect x="200" y="120" width="70" height="60" fill="none" stroke="var(--ox)" stroke-width="4"/>`],
+  ['<b>µm scale (porous microstructure):</b> wood is made of hollow tube-like <b>cells</b>. The hollow center is the <b>lumen</b>, and the <b>cell walls</b> carry the load. <b>Pits</b> connect neighboring cells.',()=>{let s='';for(let r=0;r<4;r++)for(let c=0;c<7;c++){const x=60+c*80+(r%2)*20,y=30+r*65;s+=`<rect x="${x}" y="${y}" width="66" height="56" rx="10" fill="#e0b57a" stroke="#7a4f24" stroke-width="8"/>`}return s+`<text x="20" y="295" class="t" style="font-size:16px">light centers = lumen · brown borders = cell walls</text>`}],
+  ['<b>nm scale (cell wall material):</b> <span class="re">cellulose</span> fibrils (strength), wrapped in <b>hemicellulose</b> and glued with <span class="ox">lignin</span>. Hydrogen bonds hold it all together.',()=>{let s='';for(let i=0;i<5;i++)s+=`<rect x="40" y="${40+i*48}" width="560" height="16" rx="8" fill="var(--red)"/>`;for(let i=0;i<14;i++)s+=`<path d="M${60+i*40} ${56} C${80+i*40} 90 ${40+i*40} 120 ${60+i*40} 150 S${80+i*40} 220 ${60+i*40} 250" stroke="#d9c27a" stroke-width="5" fill="none"/>`;for(let i=0;i<20;i++)s+=`<circle cx="${50+(i*61)%560}" cy="${70+(i*37)%180}" r="9" fill="var(--ox)" opacity=".8"/>`;return s+`<text x="20" y="295" class="t" style="font-size:15px">teal = cellulose · yellow = hemicellulose · orange = lignin</text>`}]];
+ const zb=document.getElementById('zoomBtns');
+ const zd=k=>{document.getElementById('zoom').innerHTML=Z[k][1]();document.getElementById('zoomRead').innerHTML=Z[k][0];zb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.z===k))};
+ zb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)zd(+b.dataset.z)});zd(0);
+
+ // cross section
+ const XS=[['bark','Bark: the outer protective layer.',150,'#5a3a1e'],['cambium','Cambium layer: a thin living layer just inside the bark where new wood grows.',137,'#9bc53d'],['sapwood','Sapwood: the younger, outer wood that carries water up the tree. Lighter in color.',130,'#e8c48a'],['heartwood','Heartwood: older, inactive center wood. Darker, often more decay-resistant.',90,'#a8693a'],['pith','Pith: the tiny soft center where the tree started.',10,'#5a3a1e']];
+ const xs=document.getElementById('xs');
+ let s='';XS.forEach(([n,,r,c])=>{s+=`<circle cx="220" cy="160" r="${r}" fill="${c}"/>`});[110,100,80,70,60,50,40,30,20].forEach(r=>{s+=`<circle cx="220" cy="160" r="${r}" fill="none" stroke="#7a4f24" stroke-width="1.5" opacity=".6"/>`});
+ XS.forEach(([n],i)=>{const y=50+i*55;s+=`<g class="hot" data-i="${i}" tabindex="0" role="button" style="cursor:pointer"><path d="M${[370,357,350,300,230][i]} ${160+[-110,-90,-60,-20,0][i]} L460 ${y}" stroke="var(--ink)" stroke-width="2"/><rect x="460" y="${y-18}" width="150" height="34" rx="8" fill="var(--soft)" stroke="var(--ink)"/><text x="535" y="${y+5}" text-anchor="middle" class="t" style="font-size:17px">${n}</text></g>`});
+ xs.innerHTML=s;xs.querySelectorAll('.hot').forEach(g=>{const go=()=>document.getElementById('xsRead').innerHTML='<b>'+XS[g.dataset.i][1].replace(':',':</b>');g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+ // grain
+ const gA=document.getElementById('gAlong'),gX=document.getElementById('gAcross'),gs=document.getElementById('grain');
+ const gd=along=>{let s=`<rect x="120" y="80" width="400" height="60" fill="#d9a066"/>`;for(let i=0;i<7;i++)s+=`<path d="M120 ${86+i*8} C250 ${80+i*8} 390 ${92+i*8} 520 ${86+i*8}" stroke="#9b6a3a" stroke-width="2" fill="none"/>`;
+  s+=along?`<path d="M40 110 H110" stroke="var(--red)" stroke-width="8"/><path d="M100 98 l16 12 -16 12z" fill="var(--red)"/><path d="M600 110 H530" stroke="var(--red)" stroke-width="8"/><path d="M540 98 l-16 12 16 12z" fill="var(--red)"/><text x="320" y="190" text-anchor="middle" class="tr">fibers share the load → strong</text>`:`<path d="M320 10 V72" stroke="var(--ox)" stroke-width="8"/><path d="M308 62 l12 16 12-16z" fill="var(--ox)"/><path d="M300 140 L310 112 L330 128 L340 100" stroke="#222" stroke-width="3" fill="none"/><text x="320" y="190" text-anchor="middle" class="to">fibers split apart → weaker</text>`;
+  gs.innerHTML=s;gA.setAttribute('aria-pressed',along);gX.setAttribute('aria-pressed',!along);document.getElementById('grainRead').innerHTML=along?'Along the grain: the long cellulose fibers carry the load together. <span class="re">Strong.</span>':'Across the grain: the load pries the fibers apart. <span class="ox">Weaker.</span> (Like the slide\'s "ankle strong / ankle weak" joke.)'};
+ gA.onclick=()=>gd(true);gX.onclick=()=>gd(false);gd(true);
+
+ // SG
+ const SG=[['Hickory (shagbark)',.72],['Oak (white)',.68],['Oak (northern red)',.63],['Maple (sugar/hard)',.63],['Birch (yellow)',.62],['Ash (white)',.60],['Walnut',.55],['Cherry',.50],['Maple (silver/soft)',.47],['Poplar',.42],['Pine (western white)',.38],['Cedar (western red)',.32]];
+ document.getElementById('sgBars').innerHTML=SG.map(([n,v])=>`<div class="sgbar"><b>${n}</b><div><div class="b" style="width:${v/1.0*100}%"></div></div><span>${v.toFixed(2)}</span></div>`).join('')+`<div class="sgbar"><b>Water</b><div><div class="b" style="width:100%;background:#5aa7c9"></div></div><span>1.00</span></div>`;
+
+ // moisture
+ const mcr=document.getElementById('mcr'),mc=document.getElementById('mc');
+ const md=()=>{const v=+mcr.value;const bend=v>12?(v-12)*1.6:v<6?-(6-v)*1.2:0;const w=440+(v-9)*2;
+  mc.innerHTML=`<path d="M${320-w/2} ${110+bend} Q320 ${110-bend} ${320+w/2} ${110+bend} L${320+w/2} ${150+bend} Q320 ${150-bend} ${320-w/2} ${150+bend} Z" fill="#d9a066" stroke="#9b6a3a" stroke-width="3"/>`+
+  (v<6?`<path d="M260 120 L275 140 M380 118 L392 142" stroke="#222" stroke-width="3"/>`:'')+(v>18?[...Array(6)].map((_,i)=>`<circle cx="${180+i*55}" cy="${130}" r="6" fill="#4a6b3a" opacity=".7"/>`).join(''):'')+
+  `<text x="320" y="210" text-anchor="middle" class="t">${v}% moisture content</text>`;
+  document.getElementById('mcRead').innerHTML=v<6?'<span class="ox">Too dry:</span> brittle and prone to <b>cracking</b>.':v<=12?'<span class="re">Ideal (6–12%):</span> stable size and shape for construction.':v<=20?'<span class="ox">Too wet:</span> the board swells and <b>cups/warps</b>, and may split.':'<span class="ox">Very wet:</span> warping, splitting, and <b>decay</b> (fungi and insects love damp wood).'};
+ mcr.addEventListener('input',md);md();
+
+ // pressure treating
+ const ps=document.getElementById('ptSvg');let pr=false;
+ const pd=()=>{ps.innerHTML=`<rect x="60" y="30" width="520" height="120" rx="60" fill="none" stroke="var(--steel)" stroke-width="6"/><rect x="160" y="65" width="320" height="50" fill="#d9a066"/>`+(pr?[...Array(30)].map((_,i)=>`<circle cx="${170+(i*37)%300}" cy="${72+(i*13)%36}" r="4" fill="#3a9a4a"/>`).join('')+`<text x="320" y="175" text-anchor="middle" class="tr" style="font-size:16px">preservative forced deep into the wood</text>`:[...Array(14)].map((_,i)=>`<circle cx="${90+(i*43)%460}" cy="${45+(i*17)%95}" r="4" fill="#3a9a4a"/>`).join('')+`<text x="320" y="175" text-anchor="middle" class="t" style="font-size:16px">wood in a pressure vessel with preservative</text>`)};
+ document.getElementById('ptGo').onclick=()=>{pr=!pr;pd()};pd();
+
+ // intumescent
+ const it=document.getElementById('intu'),fb=document.getElementById('fire');
+ const idr=()=>{const f=fb.getAttribute('aria-pressed')==='true';it.innerHTML=`<rect x="100" y="110" width="440" height="40" fill="#d9a066"/><rect x="100" y="${f?50:102}" width="440" height="${f?60:8}" fill="${f?'#3b3b3b':'#e9e6df'}" rx="${f?14:2}"/>`+(f?`<path d="M180 40 q15 -30 0 -40 q25 15 20 40 M320 40 q15 -30 0 -40 q25 15 20 40 M460 40 q15 -30 0 -40 q25 15 20 40" stroke="var(--ox)" stroke-width="6" fill="none"/><text x="320" y="88" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">swollen char layer insulates</text>`:`<text x="320" y="90" text-anchor="middle" class="t" style="font-size:16px">thin coating on wood</text>`)};
+ fb.onclick=()=>{fb.setAttribute('aria-pressed',fb.getAttribute('aria-pressed')!=='true');idr()};idr();
+
+ // super wood
+ const sw=document.getElementById('swWalk');
+ sw.addEventListener('walk',e=>{const k=e.detail;let s='';const h=k>=2?32:160;const y=k>=2?94:30;
+  s+=`<rect x="160" y="${y}" width="320" height="${h}" fill="${k>=1?'#ead2a8':'#d9a066'}" stroke="#9b6a3a" stroke-width="3"/>`;
+  if(k<2)for(let i=0;i<5;i++)for(let j=0;j<3;j++)s+=`<rect x="${185+i*60}" y="${55+j*45}" width="34" height="26" rx="6" fill="#fff" opacity=".85"/>`;
+  if(k===1)s+=[...Array(12)].map((_,i)=>`<circle cx="${180+(i*53)%280}" cy="${40+(i*29)%140}" r="5" fill="var(--ox)" opacity=".5"/>`).join('')+`<text x="320" y="210" text-anchor="middle" class="to" style="font-size:16px">NaOH + Na₂SO₃ dissolve some lignin</text>`;
+  if(k>=2)s+=`<path d="M320 20 V80 M320 200 V136" stroke="var(--ink)" stroke-width="6"/><path d="M308 70 l12 16 12-16z M308 146 l12 -16 12 16z" fill="var(--ink)"/><text x="500" y="115" class="tr" style="font-size:16px">1/5 thickness</text>`;
+  if(k===3)s+=`<rect x="160" y="88" width="320" height="8" fill="#333"/><text x="320" y="210" text-anchor="middle" class="t" style="font-size:16px">dense + char layer → slower to ignite</text>`;
+  if(k===0)s+=`<text x="320" y="210" text-anchor="middle" class="t" style="font-size:16px">white = open channels (lumina)</text>`;
+  document.getElementById('swSvg').innerHTML=s});sw.walkTo(0);
+}
+</script>
